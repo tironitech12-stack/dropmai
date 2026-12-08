@@ -32,6 +32,7 @@ type PanelShellProps = {
 
 const PRIMARY_NAV: NavItem[] = [
   { href: "/painel", label: "Início", icon: IconHome, exact: true },
+  { href: "/painel/planos", label: "Planos", icon: IconWallet },
   { href: "/painel/pedidos", label: "Pedidos", icon: IconOrders },
   { href: "/painel/produtos", label: "Produtos", icon: IconBox },
   { href: "/painel/clientes", label: "Clientes", icon: IconUsers },
