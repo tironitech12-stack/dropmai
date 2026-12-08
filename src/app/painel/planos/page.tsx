@@ -16,7 +16,7 @@ type Plan = {
   api: boolean;
 };
 type Current = {
-  subscription: { planId: string; status: string; currentPeriodEnd: string | null; termEndsAt: string | null } | null;
+  subscription: { planId: string; status: string; currentPeriodEnd: string | null; termEndsAt: string | null; cancellationRequestedAt: string | null } | null;
   hasAccess: boolean;
 };
 
@@ -57,6 +57,19 @@ export default function PlanosPage() {
     }
   }
 
+  async function cancel() {
+    setError("");
+    setLoading("cancel");
+    try {
+      const result = await apiFetch<Current>("/api/v1/billing/cancel", { method: "POST" });
+      setCurrent(result);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Não foi possível agendar o cancelamento");
+    } finally {
+      setLoading(null);
+    }
+  }
+
   return (
     <main className="panel-page">
       <div className="panel-page-head">
@@ -67,11 +80,12 @@ export default function PlanosPage() {
         </div>
       </div>
       {current?.subscription && (
-        <p className="panel-card-block" role="status">
+        <div className="panel-card-block" role="status">
           Seu plano: <strong>{current.subscription.planId}</strong> · {current.subscription.status}
           {current.subscription.currentPeriodEnd && <> · período pago até {new Date(current.subscription.currentPeriodEnd).toLocaleDateString("pt-BR")}</>}
           {current.subscription.termEndsAt && <> · fidelidade até {new Date(current.subscription.termEndsAt).toLocaleDateString("pt-BR")}</>}
-        </p>
+          {current.subscription.cancellationRequestedAt ? <p>Cancelamento agendado para o fim da fidelidade.</p> : current.hasAccess && <p><button className="btn" disabled={!!loading} onClick={cancel}>{loading === "cancel" ? "Agendando..." : "Solicitar cancelamento"}</button></p>}
+        </div>
       )}
       {error && <p role="alert" style={{ color: "#b42318" }}>{error}</p>}
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(225px, 1fr))", gap: "1rem", marginTop: "1.5rem" }}>
@@ -97,7 +111,7 @@ export default function PlanosPage() {
       </div>
       <label style={{ display: "flex", alignItems: "flex-start", gap: "0.5rem", marginTop: "1.25rem" }}>
         <input type="checkbox" checked={accepted} onChange={(event) => setAccepted(event.target.checked)} />
-        <span>Li e aceito o pagamento mensal e a permanência mínima de 12 meses. O plano termina ao fim desse período, sem multa de cancelamento.</span>
+        <span>Li e aceito o pagamento mensal e a permanência mínima de 12 meses. Se eu solicitar cancelamento, ele será efetivado ao fim desse período, sem multa.</span>
       </label>
       <p className="panel-muted-note">O plano será ativado somente após a confirmação do pagamento pelo Asaas.</p>
     </main>
