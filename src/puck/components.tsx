@@ -1,6 +1,7 @@
 "use client";
 
 import { useStorefrontRuntime } from "@/puck/storefront-context";
+import { ManualOrderButton } from "@/components/ManualOrderButton";
 
 function formatBRL(value: number) {
   return value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
@@ -123,7 +124,7 @@ export function FeaturedProducts({
   limit: number;
   dense: boolean;
 }) {
-  const { products } = useStorefrontRuntime();
+  const { products, storeSlug, ordersEnabled } = useStorefrontRuntime();
   const max = Math.max(1, Number(limit) || 12);
   const demo =
     products.length > 0
@@ -171,6 +172,7 @@ export function FeaturedProducts({
                   {p.stock > 0 ? "Em estoque" : "Sob consulta"}
                 </span>
               </div>
+              {ordersEnabled && products.length > 0 && <ManualOrderButton storeSlug={storeSlug} storeProductId={p.id} />}
             </article>
           );
         })}

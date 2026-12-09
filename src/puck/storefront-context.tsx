@@ -7,12 +7,14 @@ export type StorefrontRuntime = {
   storeName: string;
   storeSlug: string;
   products: ProductRow[];
+  ordersEnabled?: boolean;
 };
 
 const StorefrontRuntimeContext = createContext<StorefrontRuntime>({
   storeName: "Loja",
   storeSlug: "loja",
   products: [],
+  ordersEnabled: false,
 });
 
 export function StorefrontRuntimeProvider({

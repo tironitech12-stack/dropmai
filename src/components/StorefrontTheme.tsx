@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import type { ProductRow } from "@/lib/api";
+import { ManualOrderButton } from "@/components/ManualOrderButton";
 import {
   isDenseTheme,
   isMinimalTheme,
@@ -14,6 +15,7 @@ type Props = {
   themeId: string;
   settings: ThemeSettings;
   products: ProductRow[];
+  ordersEnabled?: boolean;
 };
 
 function formatBRL(value: number) {
@@ -26,6 +28,7 @@ export function StorefrontTheme({
   themeId,
   settings,
   products,
+  ordersEnabled = false,
 }: Props) {
   const brandName = settings.brand.name || storeName;
   const announcement = sectionByType(settings, "announcement");
@@ -110,6 +113,7 @@ export function StorefrontTheme({
                     {p.stock > 0 ? "Em estoque" : "Sob consulta"}
                   </span>
                 </div>
+                {ordersEnabled && <ManualOrderButton storeSlug={storeSlug} storeProductId={p.id} />}
               </article>
             ))}
           </div>

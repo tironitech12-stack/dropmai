@@ -37,14 +37,17 @@ export default async function StorefrontPage({ params, searchParams }: Props) {
 
   let store: StoreSummary | null = null;
   let products: ProductRow[] = [];
+  let ordersEnabled = false;
 
   try {
     const data = await apiFetchServer<{
       store: StoreSummary;
       products: ProductRow[];
+      ordersEnabled?: boolean;
     }>(`/api/v1/public/stores/${slug}/products`);
     store = data.store;
     products = data.products ?? [];
+    ordersEnabled = data.ordersEnabled === true;
   } catch {
     try {
       const only = await apiFetchServer<{ store: StoreSummary }>(
@@ -87,6 +90,7 @@ export default async function StorefrontPage({ params, searchParams }: Props) {
         storeName={store.name}
         storeSlug={store.slug}
         products={products}
+        ordersEnabled={ordersEnabled}
         data={puckData}
       />
     );
@@ -99,6 +103,7 @@ export default async function StorefrontPage({ params, searchParams }: Props) {
       themeId={themeId}
       settings={settings}
       products={products}
+      ordersEnabled={ordersEnabled}
     />
   );
 }
