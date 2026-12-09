@@ -133,7 +133,7 @@ export default function StoreProductsPage() {
             <div className="panel-empty panel-empty-inset">
               <h3>Nenhum produto</h3>
               <p>
-                Clique em sincronizar para importar o mock Xnamai nesta loja.
+                Clique em sincronizar para importar produtos da Xnamai nesta loja.
               </p>
             </div>
           ) : null}

@@ -95,13 +95,8 @@ export default function PlanosPage() {
             <p style={{ fontSize: "1.5rem", margin: 0 }}><strong>R$ {(plan.monthlyPriceCents / 100).toLocaleString("pt-BR")}</strong>/mês</p>
             <ul style={{ paddingLeft: "1.2rem", lineHeight: 1.7 }}>
               <li>Até {plan.products} produtos conectados</li>
-              <li>{plan.monthlySales === null ? "Vendas ilimitadas" : `Até ${plan.monthlySales} vendas por mês`}</li>
-              <li>{plan.integrations === null ? "Integrações ilimitadas" : `Até ${plan.integrations} integrações`}</li>
-              <li>{plan.freeIntegrations} integrações gratuitas</li>
-              {plan.exclusiveProducts > 0 && <li>{plan.exclusiveProducts} produtos exclusivos</li>}
-              {plan.presaleProducts > 0 && <li>{plan.presaleProducts} produtos de pré-venda</li>}
-              <li>Exportação CSV e suporte</li>
-              {plan.api && <li>Acesso à API</li>}
+              <li>{plan.monthlySales === null ? "Pedidos manuais ilimitados" : `Até ${plan.monthlySales} pedidos manuais por mês`}</li>
+              <li>Loja virtual com domínio próprio</li>
             </ul>
             <button className="btn btn-primary" style={{ marginTop: "auto" }} disabled={!checkoutEnabled || !accepted || !!loading || !!current?.hasAccess} onClick={() => subscribe(plan.id)}>
               {loading === plan.id ? "Abrindo Asaas..." : current?.hasAccess ? "Assinatura ativa" : checkoutEnabled ? "Assinar" : "Inscrições em preparação"}
@@ -109,6 +104,7 @@ export default function PlanosPage() {
           </article>
         ))}
       </div>
+      <p className="panel-muted-note">Integrações com marketplaces, produtos exclusivos, pré-venda, exportação CSV e acesso externo à API estão em desenvolvimento e não integram a assinatura atual.</p>
       <label style={{ display: "flex", alignItems: "flex-start", gap: "0.5rem", marginTop: "1.25rem" }}>
         <input type="checkbox" checked={accepted} onChange={(event) => setAccepted(event.target.checked)} />
         <span>Li e aceito o pagamento mensal e a permanência mínima de 12 meses. Se eu solicitar cancelamento, ele será efetivado ao fim desse período, sem multa.</span>
