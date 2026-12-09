@@ -32,6 +32,14 @@ Com Backend em `DROPMAI_USE_MOCK=false` + Postgres, User/Account/StoreMember sã
 
 Middleware reescreve `*.dropmai.com.br` / `*.localhost` → `/loja/{slug}`. Domínio customizado → `/loja/_domain` + lookup no backend.
 
+Em `/painel/configuracoes`, o lojista conecta um domínio existente, recebe o TXT
+de propriedade e verifica o DNS. Depois da confirmação, o backend registra o
+endereço no projeto Vercel e informa os registros específicos de apontamento.
+A vitrine é exibida apenas para domínios com status VERIFIED. Raiz e www devem
+ser cadastrados individualmente. O DNS na GoDaddy continua sendo alterado pelo
+proprietário. O backend precisa de VERCEL_TOKEN, VERCEL_PROJECT_ID e, se houver
+equipe, VERCEL_TEAM_ID; essas credenciais nunca devem estar no frontend.
+
 ## Arquitetura
 
 ```

@@ -1,6 +1,6 @@
 import { StorefrontPuck } from "@/components/StorefrontPuck";
 import { StorefrontTheme } from "@/components/StorefrontTheme";
-import { getApiUrl, type ProductRow, type StoreSummary } from "@/lib/api";
+import { type ProductRow, type StoreSummary } from "@/lib/api";
 import { apiFetchServer } from "@/lib/api-server";
 import { buildDefaultSettingsClient } from "@/lib/theme-defaults";
 import {
@@ -31,22 +31,8 @@ export default async function StorefrontPage({ params, searchParams }: Props) {
       resolved = {};
     }
 
-    return (
-      <main className="shell" style={{ padding: "3rem 0" }}>
-        <h1 style={{ fontFamily: "var(--font-display)" }}>
-          Domínio personalizado
-        </h1>
-        <p className="muted">
-          Host <code>{host || "—"}</code>.{" "}
-          {resolved.store
-            ? `Resolvido para loja ${resolved.store.name ?? resolved.store.slug}.`
-            : "Lookup stub — verifique DNS/CNAME e status VERIFIED no backend."}
-        </p>
-        <p className="muted">
-          API: <code>{getApiUrl() || "(NEXT_PUBLIC_API_URL não definida)"}</code>
-        </p>
-      </main>
-    );
+    if (!resolved.store?.slug) notFound();
+    return StorefrontPage({ params: Promise.resolve({ slug: resolved.store.slug }), searchParams: Promise.resolve({}) });
   }
 
   let store: StoreSummary | null = null;
