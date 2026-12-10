@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { FormEvent, useMemo, useState } from "react";
+import { FormEvent, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { apiFetch } from "@/lib/api";
 
@@ -12,6 +12,7 @@ export default function NovaLojaPage() {
   const [description, setDescription] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [availability, setAvailability] = useState<{ slug: string; available: boolean; suggestions: string[] } | null>(null);
 
   const preview = useMemo(() => {
     const cleaned = slug
@@ -21,8 +22,20 @@ export default function NovaLojaPage() {
       .replace(/[^a-z0-9-]/g, "-")
       .replace(/-+/g, "-")
       .replace(/^-|-$/g, "");
-    return cleaned ? `${cleaned}.dropmai.com.br` : "sua-loja.dropmai.com.br";
+    return cleaned;
   }, [slug]);
+
+  useEffect(() => {
+    setAvailability(null);
+    if (preview.length < 2) return;
+    let cancelled = false;
+    const timer = setTimeout(() => {
+      apiFetch<{ slug: string; available: boolean; suggestions: string[] }>(
+        `/api/v1/store-names/availability?slug=${encodeURIComponent(preview)}`,
+      ).then((result) => { if (!cancelled) setAvailability(result); }).catch(() => {});
+    }, 350);
+    return () => { cancelled = true; clearTimeout(timer); };
+  }, [preview]);
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
@@ -53,7 +66,7 @@ export default function NovaLojaPage() {
           </p>
           <h1>Nova loja</h1>
           <p className="panel-lead">
-            O slug vira o subdomínio da vitrine Dropmai.
+            Escolha um nome único para sua loja. O domínio público será mostrado após a configuração do DNS.
           </p>
         </div>
       </div>
@@ -78,7 +91,14 @@ export default function NovaLojaPage() {
             placeholder="minhaloja"
             required
           />
-          <span className="panel-field-hint">{preview}</span>
+          <span className="panel-field-hint">{preview ? `Nome da loja: ${preview}` : "Digite um nome para verificar"}</span>
+          {availability?.slug === preview && <span className="panel-field-hint" role="status">
+            {availability.available ? "Nome disponível" : "Nome já usado"}
+          </span>}
+          {availability && !availability.available && availability.suggestions.length > 0 &&
+            <span className="panel-field-hint">Sugestões disponíveis: {availability.suggestions.map((item) =>
+              <button key={item} type="button" className="btn btn-sm btn-secondary" onClick={() => setSlug(item)}>{item}</button>
+            )}</span>}
         </label>
         <label className="panel-field">
           <span>Descrição (opcional)</span>
@@ -92,7 +112,7 @@ export default function NovaLojaPage() {
         </label>
         {error ? <p className="panel-alert">{error}</p> : null}
         <div className="panel-form-actions">
-          <button className="btn btn-primary" type="submit" disabled={loading}>
+          <button className="btn btn-primary" type="submit" disabled={loading || !availability?.available || availability.slug !== preview}>
             {loading ? "Criando…" : "Criar loja"}
           </button>
           <Link href="/painel/lojas" className="btn btn-secondary">

@@ -22,8 +22,7 @@ export default async function LojasPage() {
           <p className="panel-eyebrow">Lojas</p>
           <h1>Suas lojas</h1>
           <p className="panel-lead">
-            Cada loja ganha o subdomínio{" "}
-            <code>&#123;slug&#125;.dropmai.com.br</code>.
+            Escolha o nome da loja e acompanhe seu status de publicação.
           </p>
         </div>
         <div className="panel-head-actions">
@@ -54,7 +53,7 @@ export default async function LojasPage() {
                 <div>
                   <strong>{store.name}</strong>
                   <span className="panel-store-url">
-                    {store.slug}.dropmai.com.br
+                    {store.status === "ACTIVE" ? `dropmai.vercel.app/loja/${store.slug}` : `Nome reservado: ${store.slug}`}
                   </span>
                   {store.description ? (
                     <span className="panel-store-desc">{store.description}</span>

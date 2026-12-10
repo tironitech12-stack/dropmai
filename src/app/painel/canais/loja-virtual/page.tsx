@@ -71,7 +71,7 @@ export default async function LojaVirtualPage() {
         <div className="panel-head-actions">
           {primary ? (
             <a
-              href={`/loja/${primary.slug}`}
+              href={primary.status === "ACTIVE" ? `/loja/${primary.slug}` : `/loja/preview/${activeId}?storeId=${encodeURIComponent(primary.id)}`}
               target="_blank"
               rel="noreferrer"
               className="btn btn-secondary"
@@ -102,9 +102,11 @@ export default async function LojaVirtualPage() {
               <p>
                 {primary.name} ·{" "}
                 <code>
-                  {primary.slug}.dropmai.com.br
+                  {primary.status === "ACTIVE" ? `dropmai.vercel.app/loja/${primary.slug}` : `Prévia: ${primary.slug}`}
                 </code>
               </p>
+              {primary.status !== "ACTIVE" && <p className="panel-muted-note">A loja será publicada após a ativação da assinatura.</p>}
+              <p className="panel-muted-note">O endereço {primary.slug}.dropmai.com.br depende do registro e da configuração DNS do domínio Dropmai.</p>
               <p className="panel-muted-note">{activeTheme.tagline}</p>
               <p className="dm-theme-lib-count">
                 <strong>{addedCount}</strong>{" "}
@@ -134,14 +136,14 @@ export default async function LojaVirtualPage() {
                 >
                   Produtos da loja
                 </Link>
-                <a
+                {primary.status === "ACTIVE" ? <a
                   href={`/loja/${primary.slug}`}
                   target="_blank"
                   rel="noreferrer"
                   className="btn btn-secondary"
                 >
                   Abrir vitrine
-                </a>
+                </a> : null}
               </div>
             </div>
             <div className="dm-active-theme-preview is-thumb">
@@ -153,7 +155,7 @@ export default async function LojaVirtualPage() {
               />
               <div className="dm-active-theme-preview-meta">
                 <strong>{activeTheme.name}</strong>
-                <span>Ativo agora · Dropmai</span>
+                <span>{primary.status === "ACTIVE" ? "Loja ativa" : "Tema selecionado"} · Dropmai</span>
               </div>
             </div>
           </section>
