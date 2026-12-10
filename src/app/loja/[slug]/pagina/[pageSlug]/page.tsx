@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { headers } from "next/headers";
-import { apiFetchServer } from "@/lib/api-server";
+import { apiFetch } from "@/lib/api";
 import { isPlatformHost } from "@/lib/subdomain";
 
 type Props = {
@@ -15,7 +15,7 @@ type PageData = { page: { slug: string; title: string; body: string } };
 async function resolveSlug(slug: string, host?: string) {
   if (slug !== "_domain") return slug;
   try {
-    const found = await apiFetchServer<{ store?: { slug?: string } | null }>(
+    const found = await apiFetch<{ store?: { slug?: string } | null }>(
       `/api/v1/public/domains/lookup?host=${encodeURIComponent(host ?? "")}`,
       { timeoutMs: 8000 },
     );
@@ -29,13 +29,15 @@ export default async function StorePageView({ params, searchParams }: Props) {
   const { slug: rawSlug, pageSlug } = await params;
   const { host } = await searchParams;
   const slug = await resolveSlug(rawSlug, host);
-  if (!slug || !/^[a-z0-9-]{1,80}$/.test(pageSlug)) notFound();
+  const SAFE = /^[a-z0-9-]{1,80}$/;
+  // Both values end up in an API path: validate and encode, and never forward the visitor's session.
+  if (!slug || !SAFE.test(slug) || !SAFE.test(pageSlug)) notFound();
 
   let data: PageData;
   let storeName = slug;
   try {
-    data = await apiFetchServer<PageData>(`/api/v1/public/stores/${slug}/pages/${pageSlug}`, { timeoutMs: 10_000 });
-    storeName = (await apiFetchServer<{ store: { name: string } }>(`/api/v1/public/stores/${slug}`, { timeoutMs: 10_000 })).store.name;
+    data = await apiFetch<PageData>(`/api/v1/public/stores/${encodeURIComponent(slug)}/pages/${encodeURIComponent(pageSlug)}`, { timeoutMs: 10_000 });
+    storeName = (await apiFetch<{ store: { name: string } }>(`/api/v1/public/stores/${encodeURIComponent(slug)}`, { timeoutMs: 10_000 })).store.name;
   } catch {
     notFound();
   }
