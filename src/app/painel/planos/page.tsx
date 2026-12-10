@@ -47,7 +47,10 @@ export default function PlanosPage() {
         method: "POST", json: { planId, acceptedTerm: accepted },
       });
       const destination = new URL(result.url);
-      if (destination.protocol !== "https:" || !["asaas.com", "www.asaas.com"].includes(destination.hostname) || destination.pathname !== "/checkoutSession/show") {
+      const checkoutPath = destination.pathname === "/checkoutSession/show" ||
+        /^\/\d{3}\/checkoutSession\/show\/[0-9a-f-]{36}$/i.test(destination.pathname);
+      if (destination.protocol !== "https:" || !["asaas.com", "www.asaas.com"].includes(destination.hostname) ||
+        destination.username || destination.password || destination.port || !checkoutPath) {
         throw new Error("Link de pagamento inválido");
       }
       window.location.assign(result.url);
