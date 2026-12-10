@@ -84,10 +84,10 @@ export default function PlanosPage() {
       </div>
       {current?.subscription && (
         <div className="panel-card-block" role="status">
-          Seu plano: <strong>{current.subscription.planId}</strong> · {current.subscription.status}
-          {current.subscription.currentPeriodEnd && <> · período pago até {new Date(current.subscription.currentPeriodEnd).toLocaleDateString("pt-BR")}</>}
+          Seu plano: <strong>{current.subscription.planId}</strong> · {current.subscription.status === "TRIAL" ? "Teste sem cobrança" : current.subscription.status}
+          {current.subscription.currentPeriodEnd && <> · {current.subscription.status === "TRIAL" ? "teste até" : "período pago até"} {new Date(current.subscription.currentPeriodEnd).toLocaleDateString("pt-BR")}</>}
           {current.subscription.termEndsAt && <> · fidelidade até {new Date(current.subscription.termEndsAt).toLocaleDateString("pt-BR")}</>}
-          {current.subscription.cancellationRequestedAt ? <p>Cancelamento agendado para o fim da fidelidade.</p> : current.hasAccess && <p><button className="btn" disabled={!!loading} onClick={cancel}>{loading === "cancel" ? "Agendando..." : "Solicitar cancelamento"}</button></p>}
+          {current.subscription.cancellationRequestedAt ? <p>Cancelamento agendado para o fim da fidelidade.</p> : current.hasAccess && current.subscription.status === "ACTIVE" && <p><button className="btn" disabled={!!loading} onClick={cancel}>{loading === "cancel" ? "Agendando..." : "Solicitar cancelamento"}</button></p>}
         </div>
       )}
       {error && <p role="alert" style={{ color: "#b42318" }}>{error}</p>}
@@ -101,8 +101,8 @@ export default function PlanosPage() {
               <li>{plan.monthlySales === null ? "Pedidos manuais ilimitados" : `Até ${plan.monthlySales} pedidos manuais por mês`}</li>
               <li>Loja virtual com domínio próprio</li>
             </ul>
-            <button className="btn btn-primary" style={{ marginTop: "auto" }} disabled={!checkoutEnabled || !accepted || !!loading || !!current?.hasAccess} onClick={() => subscribe(plan.id)}>
-              {loading === plan.id ? "Abrindo Asaas..." : current?.hasAccess ? "Assinatura ativa" : checkoutEnabled ? "Assinar" : "Inscrições em preparação"}
+            <button className="btn btn-primary" style={{ marginTop: "auto" }} disabled={!checkoutEnabled || !accepted || !!loading || (!!current?.hasAccess && current.subscription?.status !== "TRIAL")} onClick={() => subscribe(plan.id)}>
+              {loading === plan.id ? "Abrindo Asaas..." : current?.hasAccess && current.subscription?.status !== "TRIAL" ? "Assinatura ativa" : checkoutEnabled ? "Assinar" : "Inscrições em preparação"}
             </button>
           </article>
         ))}
