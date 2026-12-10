@@ -4388,3 +4388,146 @@ textarea.field-input:-webkit-autofill:focus {
   }
   .dm-mega-search { justify-self: stretch; }
 }
+
+/* ===== Operations pages (clientes, descontos, análises, carteira…) ===== */
+.ops-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.ops-toolbar .field-input {
+  min-width: 12rem;
+}
+
+.ops-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 0.75rem;
+}
+
+.ops-card {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.9rem 1rem;
+  border-radius: 14px;
+  border: 1px solid var(--panel-line);
+  background: var(--panel-surface);
+}
+
+.ops-card span {
+  color: var(--panel-mute);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.ops-card strong {
+  font-size: 1.35rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.ops-card small {
+  color: var(--panel-mute);
+}
+
+.ops-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 9rem;
+  padding: 0.5rem 0 0;
+}
+
+.ops-bar {
+  flex: 1;
+  min-width: 2px;
+  background: #1f7a5a;
+  border-radius: 3px 3px 0 0;
+  opacity: 0.85;
+}
+
+.ops-bar.is-empty {
+  background: #dfe6ea;
+  height: 2px !important;
+}
+
+.ops-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 0.75rem;
+  align-items: end;
+}
+
+.ops-form-grid label {
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.ops-list {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ops-list > li {
+  display: flex;
+  gap: 0.8rem;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.8rem 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--panel-line);
+  background: var(--panel-surface);
+}
+
+.ops-list > li > div:first-child {
+  display: grid;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.ops-actions {
+  display: flex;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.ops-meter {
+  height: 0.6rem;
+  border-radius: 999px;
+  background: #e4eaee;
+  overflow: hidden;
+}
+
+.ops-meter > span {
+  display: block;
+  height: 100%;
+  background: #1f7a5a;
+}
+
+.ops-prose {
+  white-space: pre-wrap;
+  line-height: 1.6;
+}
+
+/* Dialogs are portaled to <body>, outside .panel-app: give them the panel tokens. */
+.xn-modal-backdrop,
+.xn-import-popover {
+  --panel-ink: #15202b;
+  --panel-mute: rgba(21, 32, 43, 0.62);
+  --panel-line: rgba(21, 32, 43, 0.1);
+  --panel-surface: #ffffff;
+  --panel-canvas: #eef2f5;
+  --panel-accent: #0f8a6b;
+  --panel-accent-deep: #0a5c49;
+  --panel-warn: #b42318;
+  --panel-ok: #067647;
+  color: var(--panel-ink);
+}

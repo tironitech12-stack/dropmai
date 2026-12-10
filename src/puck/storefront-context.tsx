@@ -8,6 +8,10 @@ export type StorefrontRuntime = {
   storeSlug: string;
   products: ProductRow[];
   ordersEnabled?: boolean;
+  /** Institutional pages shown in the footer. */
+  pages?: Array<{ slug: string; title: string }>;
+  /** URL prefix for store-relative links ('' on a store's own host). */
+  pageBase?: string;
 };
 
 const StorefrontRuntimeContext = createContext<StorefrontRuntime>({
@@ -15,6 +19,8 @@ const StorefrontRuntimeContext = createContext<StorefrontRuntime>({
   storeSlug: "loja",
   products: [],
   ordersEnabled: false,
+  pages: [],
+  pageBase: "",
 });
 
 export function StorefrontRuntimeProvider({

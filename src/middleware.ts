@@ -34,7 +34,8 @@ export function middleware(request: NextRequest) {
 
   if (isLikelyCustomDomain(host)) {
     const url = request.nextUrl.clone();
-    url.pathname = `/loja/_domain`;
+    // Institutional pages: keep the path so the page route can resolve the store by host.
+    url.pathname = pathname.startsWith("/pagina/") ? `/loja/_domain${pathname}` : `/loja/_domain`;
     url.searchParams.set("host", host?.split(":")[0] ?? "");
     url.searchParams.set("path", pathname);
     const res = NextResponse.rewrite(url);

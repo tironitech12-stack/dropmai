@@ -227,15 +227,10 @@ export function ImportToStoreModal({
         error?: string;
       }>(`/api/v1/stores/${storeId}/products/import`, {
         method: "POST",
+        // Only the seller's decisions are sent. Cost, stock, title, photos and
+        // description always come from the supplier on the server.
         json: {
           externalId: product.externalId || product.id,
-          sku: product.sku,
-          title: product.title,
-          description: product.description ?? null,
-          costPrice: cost,
-          stock: product.stock,
-          categoryName: product.categoryName,
-          imageUrl: product.imageUrl,
           priceMode,
           sellPrice: priceMode === "fixed" ? sellPrice : undefined,
           markupPercent: priceMode === "markup" ? markupNum : impliedMarkup,
@@ -246,7 +241,8 @@ export function ImportToStoreModal({
       const storeName =
         stores.find((s) => s.id === storeId)?.name || "sua loja";
       setSuccess(
-        `Importado para ${storeName} a ${formatBRL(data.listing?.sellPrice ?? sellPrice)}` +
+        `Importado para ${storeName} a ${formatBRL(data.listing?.sellPrice ?? sellPrice)}. ` +
+          "Para editar título, foto ou preço, abra Lojas › Produtos." +
           (data.mode === "memory" && data.message
             ? ` · ${data.message}`
             : ""),

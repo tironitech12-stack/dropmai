@@ -21,7 +21,7 @@ export default async function ProdutosHubPage() {
           <p className="panel-eyebrow">Produtos</p>
           <h1>Catálogo</h1>
           <p className="panel-lead">
-            Escolha uma loja para ver e sincronizar produtos do fornecedor Xnamai.
+            Escolha uma loja para editar títulos, fotos e preços dos produtos importados do fornecedor Xnamai.
           </p>
         </div>
       </div>
@@ -45,7 +45,7 @@ export default async function ProdutosHubPage() {
                 <div>
                   <strong>{store.name}</strong>
                   <span className="panel-store-url">
-                    Abrir catálogo · {store.slug}.dropmai.com.br
+                    Gerenciar produtos · {store.slug}.dropmai.com.br
                   </span>
                 </div>
                 <span className="panel-badge panel-badge-neutral">Catálogo</span>

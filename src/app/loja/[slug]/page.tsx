@@ -9,6 +9,8 @@ import {
   isPuckData,
   type DropmaiPuckData,
 } from "@/puck/default-data";
+import { isPlatformHost } from "@/lib/subdomain";
+import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 
 type Props = {
@@ -72,6 +74,20 @@ export default async function StorefrontPage({ params, searchParams }: Props) {
     }
   }
 
+  let pages: Array<{ slug: string; title: string }> = [];
+  try {
+    pages = (
+      await apiFetchServer<{ pages: Array<{ slug: string; title: string }> }>(
+        `/api/v1/public/stores/${slug}/pages`,
+        { timeoutMs: 8000 },
+      )
+    ).pages;
+  } catch {
+    pages = [];
+  }
+  // On a store's own host the path is "/pagina/x"; on the platform host it is nested.
+  const pageBase = isPlatformHost((await headers()).get("host")) ? `/loja/${slug}` : "";
+
   const themeId = store.themeId || "vitrine";
   const settings =
     store.themeSettings ??
@@ -91,6 +107,8 @@ export default async function StorefrontPage({ params, searchParams }: Props) {
         storeSlug={store.slug}
         products={products}
         ordersEnabled={ordersEnabled}
+        pages={pages}
+        pageBase={pageBase}
         data={puckData}
       />
     );

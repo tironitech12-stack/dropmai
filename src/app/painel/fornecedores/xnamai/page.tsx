@@ -69,6 +69,8 @@ export default async function FornecedorXnamaiPage({ searchParams }: PageProps) 
   try {
     data = await apiFetchServer<ListResponse>(
       `/api/v1/suppliers/xnamai/products?${qs.toString()}`,
+      // Bounded wait: a cold supplier must show a retry, never spin forever.
+      { timeoutMs: 40_000 },
     );
   } catch (err) {
     error =
@@ -113,7 +115,16 @@ export default async function FornecedorXnamaiPage({ searchParams }: PageProps) 
         </div>
       </div>
 
-      {error ? <p className="panel-alert">{error}</p> : null}
+      {error ? (
+        <div className="panel-alert" role="alert">
+          <p style={{ margin: 0 }}>{error}</p>
+          <p style={{ margin: "0.5rem 0 0" }}>
+            <Link href={hrefFor({ page })} className="btn btn-secondary btn-sm">
+              Tentar novamente
+            </Link>
+          </p>
+        </div>
+      ) : null}
       {data?.warning ? <p className="panel-info">{data.warning}</p> : null}
 
       {!error && data ? (

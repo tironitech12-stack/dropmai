@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { useStorefrontRuntime } from "@/puck/storefront-context";
 import { ManualOrderButton } from "@/components/ManualOrderButton";
 
@@ -165,6 +166,11 @@ export function FeaturedProducts({
               <div className="dm-card-body">
                 <strong>{p.title}</strong>
                 <span className="dm-sku">{"sku" in p ? p.sku : p.id}</span>
+                {"description" in p && typeof p.description === "string" && p.description ? (
+                  <span className="dm-desc" style={{ fontSize: "0.85rem", opacity: 0.75, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>
+                    {p.description}
+                  </span>
+                ) : null}
               </div>
               <div className="dm-card-meta">
                 <span className="dm-price">{formatBRL(p.sellPrice)}</span>
@@ -182,10 +188,19 @@ export function FeaturedProducts({
 }
 
 export function StoreFooter({ text }: { text: string }) {
-  const { storeName, storeSlug } = useStorefrontRuntime();
+  const { storeName, storeSlug, pages, pageBase } = useStorefrontRuntime();
   return (
     <footer id="contato" className="dm-footer">
       <strong>{storeName}</strong>
+      {pages && pages.length > 0 ? (
+        <nav aria-label="Páginas da loja" style={{ display: "flex", gap: "1rem", flexWrap: "wrap", justifyContent: "center" }}>
+          {pages.map((p) => (
+            <a key={p.slug} href={`${pageBase ?? ""}/pagina/${p.slug}`}>
+              {p.title}
+            </a>
+          ))}
+        </nav>
+      ) : null}
       <p>{text || "Loja powered by Dropmai"}</p>
       <p className="dm-footer-url">{storeSlug}.dropmai.com.br</p>
     </footer>
@@ -634,6 +649,35 @@ export function Newsletter({
   buttonLabel: string;
   placeholder?: string;
 }) {
+  const { storeSlug, ordersEnabled } = useStorefrontRuntime();
+  const [state, setState] = useState<{ busy: boolean; ok: boolean; message: string }>({
+    busy: false,
+    ok: false,
+    message: "",
+  });
+
+  async function submit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    setState({ busy: true, ok: false, message: "" });
+    try {
+      const res = await fetch("/api/newsletter", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ storeSlug, email: data.get("email"), website: data.get("website") }),
+      });
+      const result = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        const msg = Array.isArray(result.message) ? result.message.join("; ") : result.message;
+        throw new Error(msg || "Não foi possível concluir a inscrição");
+      }
+      form.reset();
+      setState({ busy: false, ok: true, message: result.message || "Inscrição confirmada. Obrigado!" });
+    } catch (err) {
+      setState({ busy: false, ok: false, message: err instanceof Error ? err.message : "Não foi possível concluir a inscrição" });
+    }
+  }
   return (
     <section className="dm-newsletter">
       <div className="dm-newsletter-inner">
@@ -643,18 +687,26 @@ export function Newsletter({
         </div>
         <form
           className="dm-newsletter-form"
-          onSubmit={(e) => e.preventDefault()}
+          onSubmit={(e) => void submit(e)}
           aria-label="Newsletter"
         >
           <input
             type="email"
             name="email"
+            required
+            maxLength={254}
             placeholder={placeholder || "seu@email.com"}
             aria-label="E-mail"
           />
-          <button type="submit" className="dm-btn">
-            {buttonLabel || "Inscrever"}
+          <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ display: "none" }} />
+          <button type="submit" className="dm-btn" disabled={state.busy || ordersEnabled === false}>
+            {state.busy ? "Enviando…" : buttonLabel || "Inscrever"}
           </button>
+          {state.message ? (
+            <p role="status" style={{ flexBasis: "100%", margin: "0.4rem 0 0", color: state.ok ? "inherit" : "#b42318" }}>
+              {state.message}
+            </p>
+          ) : null}
         </form>
       </div>
     </section>

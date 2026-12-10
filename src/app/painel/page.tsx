@@ -38,7 +38,7 @@ export default async function PainelHomePage() {
           <h1>Olá, {userName}</h1>
           <p className="panel-lead">
             {hasStore
-              ? "Gerencie suas lojas, sincronize o catálogo e prepare sua vitrine."
+              ? "Gerencie suas lojas, importe produtos do catálogo e prepare sua vitrine."
               : "Configure sua primeira loja Dropmai e comece a vender sem estoque."}
           </p>
         </div>

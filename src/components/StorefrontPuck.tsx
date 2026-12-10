@@ -11,6 +11,8 @@ type Props = {
   storeSlug: string;
   products: ProductRow[];
   ordersEnabled?: boolean;
+  pages?: Array<{ slug: string; title: string }>;
+  pageBase?: string;
   data: DropmaiPuckData;
 };
 
@@ -19,10 +21,12 @@ export function StorefrontPuck({
   storeSlug,
   products,
   ordersEnabled = false,
+  pages = [],
+  pageBase = "",
   data,
 }: Props) {
   return (
-    <StorefrontRuntimeProvider value={{ storeName, storeSlug, products, ordersEnabled }}>
+    <StorefrontRuntimeProvider value={{ storeName, storeSlug, products, ordersEnabled, pages, pageBase }}>
       <Render config={dropmaiPuckConfig} data={data} />
     </StorefrontRuntimeProvider>
   );

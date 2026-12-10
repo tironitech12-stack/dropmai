@@ -21,8 +21,12 @@ export function isApiConfigured() {
   return Boolean(API_URL);
 }
 
+const DEFAULT_TIMEOUT_MS = 30_000;
+
 type FetchOptions = RequestInit & {
   json?: unknown;
+  /** Abort and fail with a friendly message instead of loading forever. */
+  timeoutMs?: number;
   /** Extra Cookie header (server components forward session) */
   cookieHeader?: string;
 };
@@ -73,21 +77,42 @@ export async function apiFetch<T = unknown>(
     }
   }
 
-  const res = await fetch(`${API_URL}${path}`, {
-    ...options,
-    headers,
-    credentials: "include",
-    body:
-      options.json !== undefined ? JSON.stringify(options.json) : options.body,
-    cache: "no-store",
-  });
+  const { timeoutMs, json: _json, cookieHeader: _cookie, ...init } = options;
+  void _json;
+  void _cookie;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs ?? DEFAULT_TIMEOUT_MS);
+  let res: Response;
+  try {
+    res = await fetch(`${API_URL}${path}`, {
+      ...init,
+      headers,
+      credentials: "include",
+      body:
+        options.json !== undefined ? JSON.stringify(options.json) : options.body,
+      cache: "no-store",
+      signal: options.signal ?? controller.signal,
+    });
+  } catch (err) {
+    if (controller.signal.aborted) {
+      throw new Error(
+        "O servidor demorou demais para responder. Tente novamente em instantes.",
+      );
+    }
+    throw err instanceof Error ? err : new Error("Falha de conexão com o servidor");
+  } finally {
+    clearTimeout(timer);
+  }
 
   const data = (await res.json().catch(() => ({}))) as T & {
     error?: string;
-    message?: string;
+    message?: string | string[];
   };
   if (!res.ok) {
-    throw new Error(data.error || data.message || `HTTP ${res.status}`);
+    const message = Array.isArray(data.message)
+      ? data.message.join("; ")
+      : data.message;
+    throw new Error(data.error || message || `HTTP ${res.status}`);
   }
   return data;
 }
@@ -109,6 +134,7 @@ export type ProductRow = {
   externalId?: string;
   sku?: string | null;
   title: string;
+  description?: string | null;
   costPrice?: number;
   sellPrice: number;
   stock: number;
@@ -117,4 +143,20 @@ export type ProductRow = {
   publishedOnSite?: boolean;
   /** Optional storefront/preview image (public URL or /public path). */
   imageUrl?: string | null;
+};
+
+/** Row of the seller's per-store product management table. */
+export type ListingRow = ProductRow & {
+  storeProductId: string | null;
+  supplierTitle: string;
+  supplierDescription: string | null;
+  supplierImageUrl: string | null;
+  costPrice: number;
+  markupPercent: number | null;
+  profit: number;
+  belowCost: boolean;
+  active: boolean;
+  supplierActive: boolean;
+  publishedOnSite: boolean;
+  customized: { title: boolean; description: boolean; image: boolean };
 };
