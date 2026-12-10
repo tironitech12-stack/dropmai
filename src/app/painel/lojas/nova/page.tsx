@@ -46,7 +46,7 @@ export default function NovaLojaPage() {
         method: "POST",
         json: { name, slug, description },
       });
-      router.push(`/painel/lojas/${data.store.id}/produtos`);
+      router.push(`/painel/lojas/${data.store.id}`);
       router.refresh();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Não foi possível criar a loja");

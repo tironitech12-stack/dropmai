@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { CustomDomains } from "@/components/CustomDomains";
 import { apiFetchServer } from "@/lib/api-server";
 
 export default async function ConfiguracoesPage() {
@@ -37,13 +36,12 @@ export default async function ConfiguracoesPage() {
           </div>
         </dl>
         <p className="panel-muted-note">
-          Gerencie os domínios das suas lojas abaixo.
+          Domínios são gerenciados na aba Endereço de cada loja.
         </p>
         <Link href="/painel" className="btn btn-secondary btn-sm">
           Voltar ao início
         </Link>
       </section>
-      <CustomDomains />
     </main>
   );
 }

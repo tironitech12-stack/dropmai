@@ -47,7 +47,7 @@ export default async function LojasPage() {
           {stores.map((store) => (
             <li key={store.id}>
               <Link
-                href={`/painel/lojas/${store.id}/produtos`}
+                href={`/painel/lojas/${store.id}`}
                 className="panel-store-row"
               >
                 <div>

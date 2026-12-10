@@ -6,7 +6,7 @@ import { apiFetch, type StoreSummary } from "@/lib/api";
 type Domain = { id: string; domain: string; verificationStatus: string; verificationToken: string };
 type RecordRow = { type: string; name: string; value: string };
 
-export function CustomDomains() {
+export function CustomDomains({ initialStoreId }: { initialStoreId?: string } = {}) {
   const [stores, setStores] = useState<StoreSummary[]>([]);
   const [storeId, setStoreId] = useState("");
   const [domains, setDomains] = useState<Domain[]>([]);
@@ -15,8 +15,8 @@ export function CustomDomains() {
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   useEffect(() => {
-    apiFetch<{ stores: StoreSummary[] }>("/api/v1/stores").then((data) => { setStores(data.stores); setStoreId(data.stores[0]?.id || ""); }).catch((error) => setMessage(error.message));
-  }, []);
+    apiFetch<{ stores: StoreSummary[] }>("/api/v1/stores").then((data) => { setStores(data.stores); setStoreId(initialStoreId || data.stores[0]?.id || ""); }).catch((error) => setMessage(error.message));
+  }, [initialStoreId]);
   useEffect(() => {
     setDomains([]); setRecords([]); setMessage("");
     if (!storeId) return;
@@ -43,7 +43,7 @@ export function CustomDomains() {
   return <section className="panel-card-block" style={{ marginTop: "1.5rem" }}>
     <h2>Domínio próprio</h2>
     <p>Conecte um domínio que você já possui na GoDaddy. Cadastre cada endereço separadamente, por exemplo suaempresa.com.br e www.suaempresa.com.br.</p>
-    <label>Loja <select value={storeId} disabled={busy} onChange={(event) => setStoreId(event.target.value)}>{stores.map((store) => <option key={store.id} value={store.id}>{store.name}</option>)}</select></label>
+    {!initialStoreId && <label>Loja <select value={storeId} disabled={busy} onChange={(event) => setStoreId(event.target.value)}>{stores.map((store) => <option key={store.id} value={store.id}>{store.name}</option>)}</select></label>}
     <form onSubmit={(event) => { event.preventDefault(); void run(); }} style={{ margin: "1rem 0" }}>
       <label>Domínio <input required value={domain} disabled={busy} placeholder="www.suaempresa.com.br" onChange={(event) => setDomain(event.target.value)} /></label>{" "}
       <button className="btn btn-primary" disabled={!storeId || busy}>Conectar domínio</button>

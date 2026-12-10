@@ -45,7 +45,7 @@ export default function StoreProductsPage() {
         error?: string;
       }>("/api/v1/sync/xnamai", {
         method: "POST",
-        json: { forceMock: true },
+        json: {},
       });
       setSyncInfo(
         `Sync ${data.mode} via ${data.source}: ${data.upserted}/${data.fetched} produtos` +
@@ -87,6 +87,7 @@ export default function StoreProductsPage() {
       </div>
 
       {syncInfo ? <p className="panel-info">{syncInfo}</p> : null}
+      <p className="panel-muted-note">Para escolher produtos e preços, abra o <Link href="/painel/fornecedores/xnamai">catálogo Xnamai</Link> e importe para esta loja. A sincronização atualiza o catálogo do fornecedor.</p>
 
       {loading ? (
         <p className="panel-muted-note">Carregando produtos…</p>

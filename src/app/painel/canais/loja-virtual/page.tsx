@@ -65,7 +65,7 @@ export default async function LojaVirtualPage() {
           <p className="panel-eyebrow">Canais de vendas</p>
           <h1>Loja virtual</h1>
           <p className="panel-lead">
-            Temas gratuitos Dropmai, editor de marca e vitrine no seu subdomínio.
+            Crie e configure cada loja pelas abas de produtos, aparência, endereço e publicação.
           </p>
         </div>
         <div className="panel-head-actions">
@@ -116,9 +116,10 @@ export default async function LojaVirtualPage() {
                 nesta loja
               </p>
               <div className="panel-form-actions">
+                <Link href={`/painel/lojas/${primary.id}`} className="btn btn-primary">Gerenciar loja</Link>
                 <Link
                   href={`/painel/lojas/${primary.id}/tema`}
-                  className="btn btn-primary"
+                  className="btn btn-secondary"
                 >
                   Editar tema
                 </Link>
