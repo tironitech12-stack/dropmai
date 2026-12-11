@@ -229,6 +229,7 @@ export function MegaHeader({
         ) : (
           <span className="dm-mega-spacer" />
         )}
+        <StoreAccount storeSlug={storeSlug} />
       </div>
     </header>
   );

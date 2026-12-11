@@ -4761,3 +4761,8 @@ textarea.field-input:-webkit-autofill:focus {
 }
 .dm-niche-filter button.is-on { background: #0d9488; border-color: #0d9488; color: #fff; }
 .dm-niche-filter button:focus-visible { outline: 2px solid #0d9488; outline-offset: 2px; }
+
+/* Card de produto: foto ocupa toda a largura, textos com respiro */
+.dm-products .dm-card.dm-card { padding: 0 0 0.95rem; overflow: hidden; gap: 0.7rem; }
+.dm-products .dm-card .dm-card-img { width: 100%; margin: 0; border-radius: 0; }
+.dm-products .dm-card > :not(.dm-card-img) { margin-inline: 0.95rem; min-width: 0; }
