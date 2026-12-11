@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { PixPayment } from "@/components/PixPayment";
 
 const brl = (v: number) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 const errorText = (result: { message?: string | string[] }, fallback: string) =>
@@ -11,6 +12,7 @@ export function ManualOrderButton({ storeSlug, storeProductId }: { storeSlug: st
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [sent, setSent] = useState(false);
+  const [online, setOnline] = useState<{ orderId: string; email: string } | null>(null);
   const [quantity, setQuantity] = useState(1);
   const [coupon, setCoupon] = useState("");
   const [applied, setApplied] = useState<{ code: string; discount: number; total: number } | null>(null);
@@ -53,6 +55,7 @@ export function ManualOrderButton({ storeSlug, storeProductId }: { storeSlug: st
       const result = await response.json();
       if (!response.ok) throw new Error(errorText(result, "Não foi possível enviar o pedido"));
       setSent(true); setMessage(result.message);
+      if (result.onlinePayment && result.orderId) setOnline({ orderId: result.orderId, email: String(data.get("email") || "").trim().toLowerCase() });
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Não foi possível enviar o pedido");
     } finally { setBusy(false); }
@@ -62,7 +65,7 @@ export function ManualOrderButton({ storeSlug, storeProductId }: { storeSlug: st
     {!open && !sent && <button type="button" className="btn btn-primary" onClick={() => setOpen(true)}>Solicitar pedido</button>}
     {open && !sent && <form onSubmit={submit} style={{ display: "grid", gap: "0.5rem" }}>
       <strong>Pedido manual</strong>
-      <small>O vendedor entrará em contato para combinar pagamento e entrega. Nenhuma cobrança é feita aqui.</small>
+      <small>Se a loja aceitar pagamento online, você poderá pagar com Pix logo após enviar. Caso contrário, o vendedor entrará em contato para combinar pagamento e entrega.</small>
       <label>Quantidade <input name="quantity" type="number" min="1" max="20" value={quantity}
         onChange={(e) => { setQuantity(Math.min(20, Math.max(1, Number(e.target.value) || 1))); setApplied(null); setCouponMessage(""); }} required /></label>
       <label>Nome <input name="name" maxLength={120} required /></label>
@@ -81,5 +84,6 @@ export function ManualOrderButton({ storeSlug, storeProductId }: { storeSlug: st
         <button type="button" className="btn" disabled={busy} onClick={() => setOpen(false)}>Fechar</button></div>
     </form>}
     {message && <p role="status">{message}</p>}
+    {online && <PixPayment orderId={online.orderId} email={online.email} />}
   </div>;
 }

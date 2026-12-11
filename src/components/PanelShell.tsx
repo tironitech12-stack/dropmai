@@ -41,6 +41,7 @@ const PRIMARY_NAV: NavItem[] = [
   { href: "/painel/conteudo", label: "Conteúdo", icon: IconDoc },
   { href: "/painel/analises", label: "Análises", icon: IconChart },
   { href: "/painel/carteira", label: "Carteira", icon: IconWallet },
+  { href: "/painel/recebimentos", label: "Recebimentos", icon: IconWallet },
 ];
 
 export function PanelShell({ user, stores, children }: PanelShellProps) {
