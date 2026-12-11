@@ -1,0 +1,97 @@
+/** Simple, niche-specific themes. Mirrors the backend catalog (colours and type only). */
+export const NICHE_THEMES = [
+  {
+    id: "bordado", name: "Bordado", niche: "Moda", tagline: "Moda com foco na peça: fundo claro e vermelho profundo.",
+    previewAccent: "#9f1d3f", previewAccent2: "#3b1320",
+    colors: { primary: "#9f1d3f", secondary: "#3b1320", background: "#fbf6f5", surface: "#ffffff", text: "#2a1720", muted: "#7a6469" },
+    typography: { heading: "Didot, \"Bodoni MT\", Georgia, serif", body: "system-ui, -apple-system, Segoe UI, sans-serif" },
+    heroTitle: "Coleção", heroSubtitle: "Peças selecionadas para você",
+  },
+  {
+    id: "petalas", name: "P\u00e9talas", niche: "Beleza", tagline: "Beleza e cuidados em tons de ameixa e rosa.",
+    previewAccent: "#8a3568", previewAccent2: "#4a1b3a",
+    colors: { primary: "#8a3568", secondary: "#4a1b3a", background: "#fdf3f6", surface: "#ffffff", text: "#3a1a2e", muted: "#86677a" },
+    typography: { heading: "Palatino, \"Palatino Linotype\", Georgia, serif", body: "system-ui, -apple-system, Segoe UI, sans-serif" },
+    heroTitle: "Beleza", heroSubtitle: "Cuidados e cosméticos escolhidos a dedo",
+  },
+  {
+    id: "horta", name: "Horta", niche: "Casa e cozinha", tagline: "Casa e cozinha em verde-sálvia e papel cru.",
+    previewAccent: "#4d6b4a", previewAccent2: "#2c3e2a",
+    colors: { primary: "#4d6b4a", secondary: "#2c3e2a", background: "#f4f3ea", surface: "#fffffb", text: "#25301f", muted: "#6c7664" },
+    typography: { heading: "\"Trebuchet MS\", system-ui, sans-serif", body: "system-ui, -apple-system, Segoe UI, sans-serif" },
+    heroTitle: "Casa e cozinha", heroSubtitle: "Utilidades para o dia a dia",
+  },
+  {
+    id: "circuito", name: "Circuito", niche: "Eletr\u00f4nicos", tagline: "Eletrônicos e acessórios: azul técnico, leitura limpa.",
+    previewAccent: "#0369a1", previewAccent2: "#0f172a",
+    colors: { primary: "#0369a1", secondary: "#0f172a", background: "#f1f5f9", surface: "#ffffff", text: "#0f172a", muted: "#64748b" },
+    typography: { heading: "\"Segoe UI\", system-ui, sans-serif", body: "\"Segoe UI\", system-ui, sans-serif" },
+    heroTitle: "Eletrônicos", heroSubtitle: "Acessórios e gadgets com entrega rápida",
+  },
+  {
+    id: "patinhas", name: "Patinhas", niche: "Pet", tagline: "Pet shop acolhedor: laranja-queimado e creme.",
+    previewAccent: "#b8520f", previewAccent2: "#5a2a08",
+    colors: { primary: "#b8520f", secondary: "#5a2a08", background: "#fff8ee", surface: "#ffffff", text: "#3a2410", muted: "#8a6a4e" },
+    typography: { heading: "Verdana, Geneva, sans-serif", body: "system-ui, -apple-system, Segoe UI, sans-serif" },
+    heroTitle: "Pet", heroSubtitle: "Tudo para o seu melhor amigo",
+  },
+  {
+    id: "arena", name: "Arena", niche: "Esporte e fitness", tagline: "Esporte e fitness: verde forte, texto de alto contraste.",
+    previewAccent: "#15803d", previewAccent2: "#0f2a1a",
+    colors: { primary: "#15803d", secondary: "#0f2a1a", background: "#f3f6f4", surface: "#ffffff", text: "#0b1f13", muted: "#5d7266" },
+    typography: { heading: "\"Arial Black\", Impact, sans-serif", body: "system-ui, -apple-system, Segoe UI, sans-serif" },
+    heroTitle: "Esporte", heroSubtitle: "Equipamentos e acessórios para treinar",
+  },
+  {
+    id: "brincar", name: "Brincar", niche: "Infantil e presentes", tagline: "Infantil e presentes: azul vivo com toque de amarelo.",
+    previewAccent: "#1d4ed8", previewAccent2: "#92400e",
+    colors: { primary: "#1d4ed8", secondary: "#92400e", background: "#fffbea", surface: "#ffffff", text: "#1e2a5a", muted: "#6b6f8e" },
+    typography: { heading: "\"Trebuchet MS\", system-ui, sans-serif", body: "system-ui, -apple-system, Segoe UI, sans-serif" },
+    heroTitle: "Para brincar", heroSubtitle: "Brinquedos e presentes para todas as idades",
+  },
+  {
+    id: "garagem", name: "Garagem", niche: "Ferramentas e auto", tagline: "Ferramentas e auto: cinza oficina e âmbar queimado.",
+    previewAccent: "#b45309", previewAccent2: "#1f2937",
+    colors: { primary: "#b45309", secondary: "#1f2937", background: "#eceae6", surface: "#ffffff", text: "#1f2937", muted: "#6b6a66" },
+    typography: { heading: "\"Franklin Gothic Medium\", \"Arial Narrow\", sans-serif", body: "system-ui, -apple-system, Segoe UI, sans-serif" },
+    heroTitle: "Ferramentas", heroSubtitle: "Para consertar, montar e cuidar",
+  },
+] as const;
+
+/** Niche of every theme id (themes not listed are "Geral"). */
+export const THEME_NICHES: Record<string, string> = {
+  "vitrine": "Geral",
+  "minimal": "Geral",
+  "catalogo": "Geral",
+  "boutique": "Moda",
+  "urbano": "Moda",
+  "solar": "Casa e cozinha",
+  "impeto": "Esporte e fitness",
+  "trilha": "Esporte e fitness",
+  "prateleira": "Geral",
+  "editorial": "Beleza",
+  "multiplica": "Geral",
+  "conceito": "Eletrônicos",
+  "seixo": "Casa e cozinha",
+  "focal": "Eletrônicos",
+  "faisca": "Eletrônicos",
+  "impacto": "Eletrônicos",
+  "deposito": "Geral",
+  "amplia": "Eletrônicos",
+  "extra": "Infantil e presentes",
+  "ultra": "Eletrônicos",
+  "agora": "Casa e cozinha",
+  "monge": "Casa e cozinha",
+  "impecavel": "Beleza",
+  "oficina": "Ferramentas e auto",
+  "bordado": "Moda",
+  "petalas": "Beleza",
+  "horta": "Casa e cozinha",
+  "circuito": "Eletrônicos",
+  "patinhas": "Pet",
+  "arena": "Esporte e fitness",
+  "brincar": "Infantil e presentes",
+  "garagem": "Ferramentas e auto"
+};
+
+export const NICHE_ORDER = ["Geral","Moda","Beleza","Casa e cozinha","Eletrônicos","Pet","Esporte e fitness","Infantil e presentes","Ferramentas e auto"];

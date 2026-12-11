@@ -4752,3 +4752,12 @@ textarea.field-input:-webkit-autofill:focus {
 .dm-account-orders { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; max-height: 260px; overflow: auto; }
 .dm-account-orders li { display: grid; gap: 0.15rem; font-size: 0.9rem; }
 .dm-account-orders small { color: var(--dm-muted); }
+
+/* Filtro de nichos na galeria de temas */
+.dm-niche-filter { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1rem; }
+.dm-niche-filter button {
+  font: inherit; font-size: 0.88rem; padding: 0.4rem 0.9rem; border-radius: 999px; cursor: pointer;
+  border: 1px solid rgba(128,128,128,0.4); background: transparent; color: inherit;
+}
+.dm-niche-filter button.is-on { background: #0d9488; border-color: #0d9488; color: #fff; }
+.dm-niche-filter button:focus-visible { outline: 2px solid #0d9488; outline-offset: 2px; }

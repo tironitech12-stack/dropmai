@@ -1,5 +1,6 @@
 import type { ThemeSettings } from "@/lib/themes";
 import { THEMATIC_PRESETS } from "@/lib/thematic-presets";
+import { NICHE_THEMES } from "@/lib/niche-themes";
 
 type ThemePreset = {
   colors: ThemeSettings["colors"];
@@ -159,6 +160,20 @@ for (const t of THEMATIC_PRESETS) {
     featuredLimit: t.featuredLimit,
     ctaLabel: t.ctaLabel,
     footerText: t.footerText,
+  };
+}
+
+for (const t of NICHE_THEMES) {
+  PRESETS[t.id] = {
+    colors: t.colors,
+    typography: t.typography,
+    tagline: t.niche,
+    heroTitle: t.heroTitle,
+    heroSubtitle: t.heroSubtitle,
+    announcement: "",
+    announcementEnabled: false,
+    featuredTitle: "Produtos",
+    ctaLabel: "Ver produtos",
   };
 }
 

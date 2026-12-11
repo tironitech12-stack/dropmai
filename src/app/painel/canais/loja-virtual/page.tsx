@@ -2,6 +2,8 @@ import Link from "next/link";
 import { ThemeApplyButton } from "@/components/ThemeApplyButton";
 import { ThemeLibraryActivateButton } from "@/components/ThemeLibraryActivateButton";
 import { ThemeThumb } from "@/components/ThemeThumb";
+import { ThemeGallery } from "@/components/ThemeGallery";
+import { THEME_NICHES } from "@/lib/niche-themes";
 import { type StoreSummary } from "@/lib/api";
 import { apiFetchServer } from "@/lib/api-server";
 import { getPanelStores } from "@/lib/panel-data";
@@ -45,6 +47,7 @@ export default async function LojaVirtualPage() {
       free: true as const,
       previewAccent: t.previewAccent,
       previewAccent2: t.previewAccent2,
+      niche: THEME_NICHES[t.id] ?? "Geral",
     }));
   }
 
@@ -232,45 +235,10 @@ export default async function LojaVirtualPage() {
             <div className="panel-section-head">
               <h2 id="descobrir-temas">Descobrir temas</h2>
               <p>
-                {themes.length} estilos gratuitos com layout próprio — depois
-                personalize no editor Puck.
+                {themes.length} estilos gratuitos, simples e organizados por nicho.
               </p>
             </div>
-            <div className="dm-theme-grid">
-              {themes.map((theme) => {
-                const active = activeId === theme.id;
-                const inLibrary = addedIds.includes(theme.id);
-                const accent2 = theme.previewAccent2 || theme.previewAccent;
-                return (
-                  <article key={theme.id} className="dm-theme-card">
-                    <div className="dm-theme-card-preview">
-                      <ThemeThumb
-                        themeId={theme.id}
-                        name={theme.name}
-                        accent={theme.previewAccent}
-                        accent2={accent2}
-                      />
-                    </div>
-                    <div className="dm-theme-card-body">
-                      <strong>{theme.name}</strong>
-                      <span className="xn-meta">
-                        {inLibrary
-                          ? "Na biblioteca · Gratuito"
-                          : "da Dropmai · Gratuito"}
-                      </span>
-                      <p>{theme.tagline}</p>
-                      <ThemeApplyButton
-                        storeId={primary.id}
-                        themeId={theme.id}
-                        active={active}
-                        inLibrary={inLibrary}
-                        showPreview
-                      />
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
+            <ThemeGallery themes={themes} storeId={primary.id} activeId={activeId} addedIds={addedIds} />
           </section>
         </>
       )}

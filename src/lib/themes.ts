@@ -1,4 +1,5 @@
 import { thematicMetaList } from "@/lib/thematic-presets";
+import { NICHE_THEMES, THEME_NICHES } from "@/lib/niche-themes";
 
 export type ThemeSectionType =
   | "announcement"
@@ -61,6 +62,7 @@ export type ThemeDefinition = {
   free: true;
   previewAccent: string;
   previewAccent2?: string;
+  niche?: string;
 };
 
 const BASE_THEME_META: ThemeDefinition[] = [
@@ -117,7 +119,11 @@ const BASE_THEME_META: ThemeDefinition[] = [
 export const THEME_META: ThemeDefinition[] = [
   ...BASE_THEME_META,
   ...thematicMetaList(),
-];
+  ...NICHE_THEMES.map((t) => ({
+    id: t.id, name: t.name, tagline: t.tagline, free: true as const,
+    previewAccent: t.previewAccent, previewAccent2: t.previewAccent2,
+  })),
+].map((t) => ({ ...t, niche: THEME_NICHES[t.id] ?? "Geral" }));
 
 export function themeMeta(themeId: string) {
   return THEME_META.find((t) => t.id === themeId) ?? THEME_META[0];
