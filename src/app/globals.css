@@ -4591,3 +4591,134 @@ textarea.field-input:-webkit-autofill:focus {
     grid-template-columns: 1fr;
   }
 }
+
+/* Storefront order + Pix forms: themed by the store's --dm-* variables, identical in every model */
+.dm-card > * {
+  min-width: 0;
+}
+
+.dm-order {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 0.25rem;
+  min-width: 0;
+}
+
+.dm-order-form {
+  display: grid;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.dm-order-title {
+  font-family: var(--dm-font-heading);
+  font-size: 1rem;
+  color: var(--dm-text);
+}
+
+.dm-order-hint {
+  color: var(--dm-muted);
+  font-size: 0.8rem;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.dm-order-error {
+  color: #b42318;
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.dm-field {
+  display: grid;
+  gap: 0.3rem;
+  min-width: 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--dm-text);
+}
+
+.dm-field-row {
+  display: flex;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.dm-field-row input {
+  flex: 1;
+  min-width: 0;
+}
+
+.dm-order input:not([type="hidden"]),
+.dm-order textarea,
+.dm-order-form input:not([type="hidden"]),
+.dm-order-form textarea {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 0.6rem 0.7rem;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--dm-text) 22%, transparent);
+  background: var(--dm-surface);
+  color: var(--dm-text);
+  font: inherit;
+  font-weight: 400;
+}
+
+.dm-order textarea,
+.dm-order-form textarea {
+  min-height: 4.5rem;
+  resize: vertical;
+}
+
+.dm-order input:focus-visible,
+.dm-order textarea:focus-visible,
+.dm-order-form input:focus-visible,
+.dm-order-form textarea:focus-visible,
+.dm-btn:focus-visible {
+  outline: 2px solid var(--dm-primary);
+  outline-offset: 2px;
+}
+
+.dm-order-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.dm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.62rem 1.1rem;
+  border-radius: 999px;
+  border: 1px solid var(--dm-primary);
+  background: var(--dm-primary);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.dm-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.dm-btn-ghost {
+  background: transparent;
+  color: var(--dm-primary);
+}
+
+.dm-pix-qr {
+  max-width: 100%;
+  height: auto;
+  background: #fff;
+  padding: 0.4rem;
+  border-radius: 10px;
+}
+
+.dm-pix-code {
+  font-family: ui-monospace, monospace;
+  font-size: 0.72rem;
+}

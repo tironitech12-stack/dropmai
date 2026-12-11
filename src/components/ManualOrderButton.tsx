@@ -61,29 +61,29 @@ export function ManualOrderButton({ storeSlug, storeProductId }: { storeSlug: st
     } finally { setBusy(false); }
   }
 
-  return <div style={{ marginTop: "0.75rem" }}>
-    {!open && !sent && <button type="button" className="btn btn-primary" onClick={() => setOpen(true)}>Solicitar pedido</button>}
-    {open && !sent && <form onSubmit={submit} style={{ display: "grid", gap: "0.5rem" }}>
-      <strong>Pedido manual</strong>
-      <small>Se a loja aceitar pagamento online, você poderá pagar com Pix logo após enviar. Caso contrário, o vendedor entrará em contato para combinar pagamento e entrega.</small>
-      <label>Quantidade <input name="quantity" type="number" min="1" max="20" value={quantity}
+  return <div className="dm-order">
+    {!open && !sent && <button type="button" className="dm-btn" onClick={() => setOpen(true)}>Solicitar pedido</button>}
+    {open && !sent && <form onSubmit={submit} className="dm-order-form">
+      <strong className="dm-order-title">Fazer pedido</strong>
+      <small className="dm-order-hint">Se a loja aceitar pagamento online, você poderá pagar com Pix logo após enviar. Caso contrário, o vendedor entrará em contato para combinar pagamento e entrega.</small>
+      <label className="dm-field"><span>Quantidade</span><input name="quantity" type="number" min="1" max="20" value={quantity}
         onChange={(e) => { setQuantity(Math.min(20, Math.max(1, Number(e.target.value) || 1))); setApplied(null); setCouponMessage(""); }} required /></label>
-      <label>Nome <input name="name" maxLength={120} required /></label>
-      <label>E-mail <input name="email" type="email" maxLength={254} required /></label>
-      <label>Telefone (opcional) <input name="phone" maxLength={30} /></label>
-      <label>Cupom de desconto (opcional)
-        <span style={{ display: "flex", gap: "0.4rem" }}>
+      <label className="dm-field"><span>Nome</span><input name="name" maxLength={120} required /></label>
+      <label className="dm-field"><span>E-mail</span><input name="email" type="email" maxLength={254} required /></label>
+      <label className="dm-field"><span>Telefone (opcional)</span><input name="phone" maxLength={30} /></label>
+      <label className="dm-field"><span>Cupom de desconto (opcional)</span>
+        <span className="dm-field-row">
           <input value={coupon} maxLength={40} onChange={(e) => { setCoupon(e.target.value.toUpperCase()); setApplied(null); setCouponMessage(""); }} />
-          <button type="button" className="btn" onClick={() => void checkCoupon()} disabled={!coupon.trim()}>Aplicar</button>
+          <button type="button" className="dm-btn dm-btn-ghost" onClick={() => void checkCoupon()} disabled={!coupon.trim()}>Aplicar</button>
         </span>
       </label>
-      {couponMessage && <small role="status" style={{ color: applied ? "inherit" : "#b42318" }}>{couponMessage}</small>}
-      <label>Observações (opcional) <textarea name="notes" maxLength={1000} /></label>
+      {couponMessage && <small role="status" className={applied ? "dm-order-hint" : "dm-order-error"}>{couponMessage}</small>}
+      <label className="dm-field"><span>Observações (opcional)</span><textarea name="notes" maxLength={1000} /></label>
       <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ display: "none" }} />
-      <div><button type="submit" className="btn btn-primary" disabled={busy}>{busy ? "Enviando..." : "Enviar pedido"}</button>{" "}
-        <button type="button" className="btn" disabled={busy} onClick={() => setOpen(false)}>Fechar</button></div>
+      <div className="dm-order-actions"><button type="submit" className="dm-btn" disabled={busy}>{busy ? "Enviando..." : "Enviar pedido"}</button>
+        <button type="button" className="dm-btn dm-btn-ghost" disabled={busy} onClick={() => setOpen(false)}>Fechar</button></div>
     </form>}
-    {message && <p role="status">{message}</p>}
+    {message && <p role="status" className="dm-order-hint">{message}</p>}
     {online && <PixPayment orderId={online.orderId} email={online.email} />}
   </div>;
 }

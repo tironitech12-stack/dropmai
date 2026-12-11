@@ -51,24 +51,24 @@ export function PixPayment({ orderId, email }: { orderId: string; email: string 
     try { await navigator.clipboard.writeText(pix.pixPayload); setCopied(true); } catch { setMessage("Copie o código manualmente."); }
   }
 
-  if (paid) return <p role="status"><strong>Pagamento confirmado!</strong> O vendedor já recebeu seu pedido.</p>;
+  if (paid) return <p role="status" className="dm-order-hint"><strong>Pagamento confirmado!</strong> O vendedor já recebeu seu pedido.</p>;
   if (pix) return (
-    <div style={{ display: "grid", gap: "0.5rem" }}>
-      <strong>Pague {brl(pix.amount)} com Pix</strong>
-      {pix.qrImage ? <img src={`data:image/png;base64,${pix.qrImage}`} alt="QR Code Pix" width={200} height={200} /> : null}
-      <textarea readOnly value={pix.pixPayload ?? ""} rows={3} aria-label="Pix copia e cola" />
-      <div><button type="button" className="btn" onClick={() => void copy()}>{copied ? "Copiado" : "Copiar código"}</button></div>
-      <small role="status">Aguardando confirmação do pagamento… Esta tela atualiza sozinha.</small>
-      {message && <small role="alert">{message}</small>}
+    <div className="dm-order-form">
+      <strong className="dm-order-title">Pague {brl(pix.amount)} com Pix</strong>
+      {pix.qrImage ? <img src={`data:image/png;base64,${pix.qrImage}`} alt="QR Code Pix" width={200} height={200} className="dm-pix-qr" /> : null}
+      <textarea className="dm-pix-code" readOnly value={pix.pixPayload ?? ""} rows={3} aria-label="Pix copia e cola" />
+      <div className="dm-order-actions"><button type="button" className="dm-btn dm-btn-ghost" onClick={() => void copy()}>{copied ? "Copiado" : "Copiar código"}</button></div>
+      <small role="status" className="dm-order-hint">Aguardando confirmação do pagamento… Esta tela atualiza sozinha.</small>
+      {message && <small role="alert" className="dm-order-error">{message}</small>}
     </div>
   );
   return (
-    <form onSubmit={generate} style={{ display: "grid", gap: "0.5rem" }}>
-      <strong>Pagar agora com Pix</strong>
-      <label>CPF ou CNPJ do pagador <input value={document} onChange={(e) => setDocument(e.target.value)} inputMode="numeric" maxLength={18} required /></label>
-      <small>Exigido pelo gateway de pagamento para emitir o Pix. Não é guardado pela loja.</small>
-      <div><button type="submit" className="btn btn-primary" disabled={busy}>{busy ? "Gerando..." : "Gerar Pix"}</button></div>
-      {message && <small role="alert" style={{ color: "#b42318" }}>{message}</small>}
+    <form onSubmit={generate} className="dm-order-form">
+      <strong className="dm-order-title">Pagar agora com Pix</strong>
+      <label className="dm-field"><span>CPF ou CNPJ do pagador</span><input value={document} onChange={(e) => setDocument(e.target.value)} inputMode="numeric" maxLength={18} required /></label>
+      <small className="dm-order-hint">Exigido pelo gateway de pagamento para emitir o Pix. Ele é usado só para emitir o Pix.</small>
+      <div className="dm-order-actions"><button type="submit" className="dm-btn" disabled={busy}>{busy ? "Gerando..." : "Gerar Pix"}</button></div>
+      {message && <small role="alert" className="dm-order-error">{message}</small>}
     </form>
   );
 }
