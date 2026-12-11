@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useStorefrontRuntime } from "@/puck/storefront-context";
 import { ManualOrderButton } from "@/components/ManualOrderButton";
+import { StoreAccount } from "@/components/StoreAccount";
 
 function formatBRL(value: number) {
   return value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
@@ -68,6 +69,7 @@ export function StoreHeader({
             <a href="#contato">Contato</a>
           </nav>
         ) : null}
+        <StoreAccount storeSlug={storeSlug} />
       </div>
     </header>
   );
@@ -126,29 +128,15 @@ export function FeaturedProducts({
   dense: boolean;
 }) {
   const { products, storeSlug, ordersEnabled } = useStorefrontRuntime();
-  const max = Math.max(1, Number(limit) || 12);
-  const demo =
-    products.length > 0
-      ? products.slice(0, max)
-      : Array.from({ length: Math.min(max, 3) }).map((_, i) => ({
-          id: `demo-${i}`,
-          title: `Produto exemplo ${i + 1}`,
-          sku: `SKU-00${i + 1}`,
-          sellPrice: 49.9,
-          stock: 10,
-          imageUrl: `/tile-${(i % 6) + 1}.jpg`,
-        }));
+  const max = Math.max(1, Math.min(120, Number(limit) || 60));
+  const demo = products.slice(0, max);
 
   return (
     <section id="produtos" className="dm-products">
       <div className="dm-products-head">
-        <h2>{title || "Destaques"}</h2>
-        <p>
-          {products.length
-            ? `${Math.min(products.length, max)} item(ns) na vitrine`
-            : "Prévia com produtos de exemplo"}
-        </p>
+        <h2>{title || "Produtos"}</h2>
       </div>
+      {demo.length === 0 ? <p className="dm-empty">Nenhum produto publicado ainda.</p> : null}
       <div className={`dm-grid${dense ? " is-dense" : ""}`}>
         {demo.map((p) => {
           const img =
@@ -160,9 +148,7 @@ export function FeaturedProducts({
               {img ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img className="dm-card-img" src={img} alt="" />
-              ) : (
-                <div className="dm-card-img is-placeholder" aria-hidden />
-              )}
+              ) : null}
               <div className="dm-card-body">
                 <strong>{p.title}</strong>
                 <span className="dm-sku">{"sku" in p ? p.sku : p.id}</span>

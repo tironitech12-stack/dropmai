@@ -18,7 +18,10 @@ export async function POST(request: NextRequest) {
   try {
     const response = await fetch(`${apiUrl}/api/v1/public/stores/${encodeURIComponent(slug)}/orders`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        ...(request.headers.get("authorization") ? { Authorization: request.headers.get("authorization")! } : {}),
+      },
       body: JSON.stringify(body),
       cache: "no-store",
     });

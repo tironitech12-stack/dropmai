@@ -4722,3 +4722,33 @@ textarea.field-input:-webkit-autofill:focus {
   font-family: ui-monospace, monospace;
   font-size: 0.72rem;
 }
+
+/* ---- Vitrine simples: só os produtos, centralizados ---- */
+.dm-products { text-align: center; justify-items: center; }
+.dm-products-head h2 { text-align: center; }
+.dm-products .dm-grid.dm-grid {
+  width: 100%;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 270px));
+  justify-content: center;
+  text-align: left;
+}
+.dm-products .dm-empty { width: 100%; max-width: 420px; text-align: center; }
+.dm-card-img { aspect-ratio: 1; }
+
+/* Conta do comprador (login por loja) */
+.dm-account { position: relative; margin-left: auto; }
+.dm-account-btn {
+  border: 1px solid color-mix(in srgb, var(--dm-text) 20%, transparent);
+  background: transparent; color: var(--dm-text); font: inherit; font-weight: 600;
+  padding: 0.4rem 0.9rem; border-radius: 999px; cursor: pointer;
+}
+.dm-account-panel {
+  position: absolute; right: 0; top: calc(100% + 0.5rem); z-index: 30;
+  width: min(340px, 92vw); display: grid; gap: 0.7rem; padding: 1rem;
+  background: var(--dm-surface); color: var(--dm-text); border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--dm-text) 14%, transparent);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.14); text-align: left;
+}
+.dm-account-orders { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; max-height: 260px; overflow: auto; }
+.dm-account-orders li { display: grid; gap: 0.15rem; font-size: 0.9rem; }
+.dm-account-orders small { color: var(--dm-muted); }

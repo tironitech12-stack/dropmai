@@ -2,12 +2,14 @@
 
 import { useState } from "react";
 import { PixPayment } from "@/components/PixPayment";
+import { useStoreCustomer } from "@/lib/store-customer";
 
 const brl = (v: number) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 const errorText = (result: { message?: string | string[] }, fallback: string) =>
   (Array.isArray(result.message) ? result.message.join("; ") : result.message) || fallback;
 
 export function ManualOrderButton({ storeSlug, storeProductId }: { storeSlug: string; storeProductId: string }) {
+  const { token, customer } = useStoreCustomer(storeSlug);
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
@@ -43,7 +45,7 @@ export function ManualOrderButton({ storeSlug, storeProductId }: { storeSlug: st
     try {
       const response = await fetch("/api/orders", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}) },
         body: JSON.stringify({
           storeSlug, storeProductId, quantity,
           customerName: data.get("name"), customerEmail: data.get("email"),
@@ -68,9 +70,9 @@ export function ManualOrderButton({ storeSlug, storeProductId }: { storeSlug: st
       <small className="dm-order-hint">Se a loja aceitar pagamento online, você poderá pagar com Pix logo após enviar. Caso contrário, o vendedor entrará em contato para combinar pagamento e entrega.</small>
       <label className="dm-field"><span>Quantidade</span><input name="quantity" type="number" min="1" max="20" value={quantity}
         onChange={(e) => { setQuantity(Math.min(20, Math.max(1, Number(e.target.value) || 1))); setApplied(null); setCouponMessage(""); }} required /></label>
-      <label className="dm-field"><span>Nome</span><input name="name" maxLength={120} required /></label>
-      <label className="dm-field"><span>E-mail</span><input name="email" type="email" maxLength={254} required /></label>
-      <label className="dm-field"><span>Telefone (opcional)</span><input name="phone" maxLength={30} /></label>
+      <label className="dm-field"><span>Nome</span><input name="name" maxLength={120} defaultValue={customer?.name ?? ""} key={`n${customer?.id}`} required /></label>
+      <label className="dm-field"><span>E-mail</span><input name="email" type="email" maxLength={254} defaultValue={customer?.email ?? ""} key={`e${customer?.id}`} required /></label>
+      <label className="dm-field"><span>Telefone (opcional)</span><input name="phone" maxLength={30} defaultValue={customer?.phone ?? ""} key={`p${customer?.id}`} /></label>
       <label className="dm-field"><span>Cupom de desconto (opcional)</span>
         <span className="dm-field-row">
           <input value={coupon} maxLength={40} onChange={(e) => { setCoupon(e.target.value.toUpperCase()); setApplied(null); setCouponMessage(""); }} />
