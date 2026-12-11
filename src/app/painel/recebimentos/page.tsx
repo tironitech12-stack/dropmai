@@ -5,12 +5,15 @@ import { apiFetch } from "@/lib/api";
 import { dateTime, Notice, PageHead, useLoad } from "@/components/ops";
 
 type Account = { holderName: string; documentMasked: string; pixKeyType: string; pixKeyMasked: string; settlement: "MANUAL" | "AUTOMATIC_SPLIT"; subaccountStatus: "NONE" | "PENDING" | "APPROVED"; subaccountAvailable: boolean; updatedAt: string };
+type Balance = { available: boolean; holdDays?: number; heldCents?: number; availableCents?: number; transferredCents?: number; nextReleaseAt?: string | null; transfers?: { amountCents: number; note: string | null; createdAt: string }[] };
+const brl = (cents = 0) => (cents / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 type Payload = { available: boolean; account: Account | null };
 
 const KEY_TYPES: Record<string, string> = { CPF: "CPF", CNPJ: "CNPJ", EMAIL: "E-mail", PHONE: "Celular", EVP: "Chave aleatória" };
 
 export default function RecebimentosPage() {
   const { data, error, loading, reload } = useLoad<Payload>("/api/v1/payout-account");
+  const { data: balance } = useLoad<Balance>("/api/v1/payout-account/balance");
   const [holderName, setHolderName] = useState("");
   const [document, setDocument] = useState("");
   const [pixKeyType, setPixKeyType] = useState("EMAIL");
@@ -68,6 +71,20 @@ export default function RecebimentosPage() {
             <div><dt>Atualizado em</dt><dd>{dateTime(account.updatedAt)}</dd></div>
           </dl>
           <button type="button" className="btn btn-secondary btn-sm" onClick={() => setEditing(true)}>Alterar dados</button>
+        </section>
+      ) : null}
+      {balance?.available && account && !editing && account.settlement === "MANUAL" ? (
+        <section className="panel-card-block">
+          <h2>Saldo a receber</h2>
+          <dl className="panel-dl">
+            <div><dt>Disponível para repasse</dt><dd>{brl(balance.availableCents)}</dd></div>
+            <div><dt>Em liberação ({balance.holdDays} dias após o pagamento)</dt><dd>{brl(balance.heldCents)}{balance.nextReleaseAt ? ` · próxima liberação em ${dateTime(balance.nextReleaseAt)}` : ""}</dd></div>
+            <div><dt>Já repassado</dt><dd>{brl(balance.transferredCents)}</dd></div>
+          </dl>
+          {balance.transfers && balance.transfers.length > 0 ? (
+            <ul className="panel-muted-note">{balance.transfers.map((t) => <li key={t.createdAt}>{dateTime(t.createdAt)} · {brl(t.amountCents)}{t.note ? ` · ${t.note}` : ""}</li>)}</ul>
+          ) : null}
+          <p className="panel-muted-note">O valor é a venda menos a taxa da plataforma. O repasse é feito pela Dropmai para a chave Pix cadastrada.</p>
         </section>
       ) : null}
       {account && !editing && account.subaccountStatus === "PENDING" ? (
