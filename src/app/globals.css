@@ -4766,3 +4766,11 @@ textarea.field-input:-webkit-autofill:focus {
 .dm-products .dm-card.dm-card { padding: 0 0 0.95rem; overflow: hidden; gap: 0.7rem; }
 .dm-products .dm-card .dm-card-img { width: 100%; margin: 0; border-radius: 0; }
 .dm-products .dm-card > :not(.dm-card-img) { margin-inline: 0.95rem; min-width: 0; }
+
+.dm-theme-search { display: flex; align-items: center; gap: 0.75rem; margin: 0 0 0.75rem; }
+.dm-theme-search input {
+  flex: 1; max-width: 420px; font: inherit; padding: 0.55rem 0.85rem; border-radius: 10px;
+  border: 1px solid rgba(128,128,128,0.45); background: transparent; color: inherit;
+}
+.dm-theme-search input:focus-visible { outline: 2px solid #0d9488; outline-offset: 1px; }
+.dm-link-btn { background: none; border: 0; padding: 0; font: inherit; color: #0d9488; text-decoration: underline; cursor: pointer; }

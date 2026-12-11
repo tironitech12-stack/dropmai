@@ -1,5 +1,6 @@
 "use client";
 
+import { imageField } from "@/puck/image-field";
 import type { CSSProperties } from "react";
 import type { Config } from "@puckeditor/core";
 import {
@@ -291,7 +292,7 @@ export const dropmaiPuckConfig: Config<DropmaiPuckProps, DropmaiRootProps> = {
             { label: "Sim", value: true },
           ],
         },
-        imageUrl: { type: "text", label: "Imagem de fundo (URL)" },
+        imageUrl: imageField("Imagem de fundo (envie a sua foto)"),
       },
       defaultProps: {
         eyebrow: "Loja Dropmai",
@@ -352,7 +353,7 @@ export const dropmaiPuckConfig: Config<DropmaiPuckProps, DropmaiRootProps> = {
             { label: "Direita", value: "right" },
           ],
         },
-        imageUrl: { type: "text", label: "URL da imagem" },
+        imageUrl: imageField("Imagem (envie a sua foto)"),
       },
       defaultProps: {
         heading: "Destaque da coleção",
@@ -372,10 +373,7 @@ export const dropmaiPuckConfig: Config<DropmaiPuckProps, DropmaiRootProps> = {
           type: "textarea",
           label: "Tiles (separados por |)",
         },
-        imageUrls: {
-          type: "textarea",
-          label: "Imagens (URLs separadas por |)",
-        },
+        imageUrls: imageField("Imagens (envie as suas fotos)", true),
       },
       defaultProps: {
         title: "Categorias",
@@ -503,10 +501,7 @@ export const dropmaiPuckConfig: Config<DropmaiPuckProps, DropmaiRootProps> = {
           type: "textarea",
           label: "Legendas (separadas por |, até 3)",
         },
-        imageUrls: {
-          type: "textarea",
-          label: "URLs das imagens (separadas por |)",
-        },
+        imageUrls: imageField("Imagens (envie as suas fotos)", true),
       },
       defaultProps: {
         title: "Colagem",

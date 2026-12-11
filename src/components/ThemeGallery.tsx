@@ -11,14 +11,25 @@ type Props = { themes: ThemeDefinition[]; storeId: string; activeId: string; add
 /** "Descobrir temas" com filtro por nicho. */
 export function ThemeGallery({ themes, storeId, activeId, addedIds }: Props) {
   const [niche, setNiche] = useState("Todos");
+  const [query, setQuery] = useState("");
   const niches = useMemo(() => {
     const present = new Set(themes.map((t) => t.niche || "Geral"));
     return ["Todos", ...NICHE_ORDER.filter((n) => present.has(n))];
   }, [themes]);
-  const shown = niche === "Todos" ? themes : themes.filter((t) => (t.niche || "Geral") === niche);
+  const fold = (v: string) => v.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const terms = fold(query).split(/\s+/).filter(Boolean);
+  const shown = themes.filter((t) => {
+    if (niche !== "Todos" && (t.niche || "Geral") !== niche) return false;
+    const haystack = fold(`${t.name} ${t.tagline} ${t.niche || "Geral"}`);
+    return terms.every((term) => haystack.includes(term));
+  });
 
   return (
     <>
+      <div className="dm-theme-search">
+        <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Pesquisar tema: moda, pet, escuro, café..." aria-label="Pesquisar temas" />
+        <small>{shown.length} {shown.length === 1 ? "tema" : "temas"}</small>
+      </div>
       <div className="dm-niche-filter" role="group" aria-label="Filtrar temas por nicho">
         {niches.map((n) => (
           <button key={n} type="button" className={n === niche ? "is-on" : ""} aria-pressed={n === niche} onClick={() => setNiche(n)}>
@@ -26,6 +37,7 @@ export function ThemeGallery({ themes, storeId, activeId, addedIds }: Props) {
           </button>
         ))}
       </div>
+      {shown.length === 0 ? <p className="dm-theme-lib-empty">Nenhum tema encontrado. Tente outra palavra ou escolha <button type="button" className="dm-link-btn" onClick={() => { setQuery(""); setNiche("Todos"); }}>todos os nichos</button>.</p> : null}
       <div className="dm-theme-grid">
         {shown.map((theme) => {
           const inLibrary = addedIds.includes(theme.id);

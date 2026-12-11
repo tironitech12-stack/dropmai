@@ -15,6 +15,7 @@ import {
   isPuckData,
   type DropmaiPuckData,
 } from "@/puck/default-data";
+import { ImageUploadContext } from "@/puck/image-field";
 import { StorefrontRuntimeProvider } from "@/puck/storefront-context";
 
 type Props = {
@@ -214,6 +215,7 @@ export function PuckThemeEditor({ storeId }: Props) {
       </div>
 
       <div className="dm-puck-canvas">
+        <ImageUploadContext.Provider value={{ storeId }}>
         <StorefrontRuntimeProvider value={runtime}>
           <Puck
             config={dropmaiPuckConfig}
@@ -223,6 +225,7 @@ export function PuckThemeEditor({ storeId }: Props) {
             iframe={{ enabled: false }}
           />
         </StorefrontRuntimeProvider>
+        </ImageUploadContext.Provider>
       </div>
     </div>
   );
