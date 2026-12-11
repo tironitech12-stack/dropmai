@@ -4531,3 +4531,63 @@ textarea.field-input:-webkit-autofill:focus {
   --panel-ok: #067647;
   color: var(--panel-ink);
 }
+
+/* Public plans section on the landing page */
+.plans-section {
+  padding: 4rem 0;
+  scroll-margin-top: 1rem;
+}
+
+.plans-grid {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 2rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.plan-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1.4rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.plan-card h3 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.plan-price {
+  margin: 0;
+  color: var(--ink-dim);
+}
+
+.plan-price strong {
+  color: var(--ink);
+  font-size: 1.8rem;
+}
+
+.plan-card ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  line-height: 1.8;
+  color: var(--ink-dim);
+}
+
+.plan-card .btn {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+@media (max-width: 960px) {
+  .plans-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .plans-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -11,6 +11,14 @@ const TILES = [
   "/tile-6.jpg",
 ] as const;
 
+// Same values as the backend catalog (src/billing/plans.ts). Checkout stays inside the panel.
+const PLANS = [
+  { name: "Básico", price: 149, products: "500 produtos", sales: "500 pedidos por mês" },
+  { name: "Avançado", price: 249, products: "1.000 produtos", sales: "1.000 pedidos por mês" },
+  { name: "Premium", price: 449, products: "1.500 produtos", sales: "3.000 pedidos por mês" },
+  { name: "Max", price: 699, products: "2.000 produtos", sales: "Pedidos ilimitados" },
+] as const;
+
 export default function HomePage() {
   return (
     <div className="landing">
@@ -19,6 +27,9 @@ export default function HomePage() {
           dropmai
         </Link>
         <div className="nav-actions">
+          <a href="#planos" className="btn btn-text">
+            Planos
+          </a>
           <Link href="/entrar" className="btn btn-text">
             Entrar
           </Link>
@@ -93,6 +104,33 @@ export default function HomePage() {
           <div className="proof-item">
             <strong>Marketplaces depois</strong>
             <p>Site primeiro. Depois Mercado Livre, Shopee e Amazon.</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="plans-section" id="planos" aria-labelledby="planos-title">
+        <div className="shell">
+          <div className="mosaic-head">
+            <h2 id="planos-title">Planos</h2>
+            <p>Mensalidade com fidelidade de 12 meses. O plano é ativado após a confirmação do pagamento.</p>
+          </div>
+          <div className="plans-grid">
+            {PLANS.map((plan) => (
+              <article className="plan-card" key={plan.name}>
+                <h3>{plan.name}</h3>
+                <p className="plan-price">
+                  <strong>R$ {plan.price}</strong>/mês
+                </p>
+                <ul>
+                  <li>{plan.products} conectados</li>
+                  <li>{plan.sales}</li>
+                  <li>Loja virtual com domínio próprio</li>
+                </ul>
+                <Link href="/cadastro" className="btn btn-outline">
+                  Começar
+                </Link>
+              </article>
+            ))}
           </div>
         </div>
       </section>
