@@ -65,7 +65,7 @@ export default function DescontosPage() {
   const coupons = list.data?.coupons ?? [];
   return (
     <main className="panel-page">
-      <PageHead eyebrow="Descontos" title="Descontos" lead="Cupons aplicados pelo servidor nos pedidos da vitrine. O cliente digita o código ao solicitar o pedido." />
+      <PageHead eyebrow="Descontos" title="Descontos" lead="Cupons aplicados pelo servidor nos pedidos da vitrine. O cliente digita o código ao comprar." />
       {stores && stores.length === 0 ? (
         <div className="panel-empty"><h3>Crie uma loja primeiro</h3><p>Os cupons pertencem a uma loja.</p></div>
       ) : (

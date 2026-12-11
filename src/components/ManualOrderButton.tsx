@@ -62,9 +62,9 @@ export function ManualOrderButton({ storeSlug, storeProductId }: { storeSlug: st
   }
 
   return <div className="dm-order">
-    {!open && !sent && <button type="button" className="dm-btn" onClick={() => setOpen(true)}>Solicitar pedido</button>}
+    {!open && !sent && <button type="button" className="dm-btn" onClick={() => setOpen(true)}>Comprar</button>}
     {open && !sent && <form onSubmit={submit} className="dm-order-form">
-      <strong className="dm-order-title">Fazer pedido</strong>
+      <strong className="dm-order-title">Comprar</strong>
       <small className="dm-order-hint">Se a loja aceitar pagamento online, você poderá pagar com Pix logo após enviar. Caso contrário, o vendedor entrará em contato para combinar pagamento e entrega.</small>
       <label className="dm-field"><span>Quantidade</span><input name="quantity" type="number" min="1" max="20" value={quantity}
         onChange={(e) => { setQuantity(Math.min(20, Math.max(1, Number(e.target.value) || 1))); setApplied(null); setCouponMessage(""); }} required /></label>
@@ -80,7 +80,7 @@ export function ManualOrderButton({ storeSlug, storeProductId }: { storeSlug: st
       {couponMessage && <small role="status" className={applied ? "dm-order-hint" : "dm-order-error"}>{couponMessage}</small>}
       <label className="dm-field"><span>Observações (opcional)</span><textarea name="notes" maxLength={1000} /></label>
       <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ display: "none" }} />
-      <div className="dm-order-actions"><button type="submit" className="dm-btn" disabled={busy}>{busy ? "Enviando..." : "Enviar pedido"}</button>
+      <div className="dm-order-actions"><button type="submit" className="dm-btn" disabled={busy}>{busy ? "Enviando..." : "Comprar"}</button>
         <button type="button" className="dm-btn dm-btn-ghost" disabled={busy} onClick={() => setOpen(false)}>Fechar</button></div>
     </form>}
     {message && <p role="status" className="dm-order-hint">{message}</p>}
