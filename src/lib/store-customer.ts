@@ -12,10 +12,6 @@ const key = (slug: string) => `dm-customer:${slug}`;
 const listeners = new Set<() => void>();
 const emit = () => listeners.forEach((fn) => fn());
 
-function apiBase() {
-  return (process.env.NEXT_PUBLIC_API_URL || "").trim().replace(/\/$/, "");
-}
-
 export function getCustomerToken(slug: string): string | null {
   try { return window.localStorage.getItem(key(slug)); } catch { return null; }
 }
@@ -27,7 +23,7 @@ function setCustomerToken(slug: string, token: string | null) {
 }
 
 async function call<T>(slug: string, path: string, init?: { method?: string; body?: unknown; token?: string | null }): Promise<T> {
-  const response = await fetch(`${apiBase()}/api/v1/public/stores/${encodeURIComponent(slug)}/customer/${path}`, {
+  const response = await fetch(`/api/customer/${encodeURIComponent(slug)}/${path}`, {
     method: init?.method ?? "GET",
     headers: {
       ...(init?.body ? { "Content-Type": "application/json" } : {}),
