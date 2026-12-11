@@ -23,11 +23,10 @@ export default async function StorePublicationPage({ params }: { params: Promise
       <li>Assinatura: {paid ? "ativa" : <Link href="/painel/planos">assine um plano</Link>}</li>
       <li>Loja: {store.status === "ACTIVE" ? "ativa" : "aguardando ativação da assinatura"}</li>
       <li>Produtos no site: {published} · <Link href={`/painel/lojas/${storeId}/produtos`}>gerenciar</Link></li>
-      <li>Domínio próprio: {domains.length ? domains.map((d) => d.domain).join(", ") : <Link href={`/painel/lojas/${storeId}/dominio`}>não conectado</Link>}</li>
+      <li>Domínio próprio: {domains.length ? domains.map((d) => d.domain).join(", ") : "aguardando configuração"} · <Link href={`/painel/lojas/${storeId}/dominio`}>configurar endereço</Link></li>
     </ul>
     <p>Prévia do tema: <Link href={`/loja/preview/${store.themeId || "vitrine"}?storeId=${encodeURIComponent(storeId)}`}>abrir prévia</Link></p>
-    {ready && <p>Vitrine: <a href={`/loja/${store.slug}`} target="_blank" rel="noreferrer">abrir loja</a></p>}
-    <p className="panel-muted-note">O subdomínio .dropmai.com.br só funcionará após o domínio base e o DNS da plataforma serem configurados.</p>
+    {ready && <p>Vitrine: <a href={`https://${store.slug}.dropmai.com.br`} target="_blank" rel="noreferrer">abrir no endereço Dropmai</a></p>}
     </section>
   </main>;
 }

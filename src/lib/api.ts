@@ -107,12 +107,14 @@ export async function apiFetch<T = unknown>(
   const data = (await res.json().catch(() => ({}))) as T & {
     error?: string;
     message?: string | string[];
+    statusCode?: number;
   };
   if (!res.ok) {
     const message = Array.isArray(data.message)
       ? data.message.join("; ")
       : data.message;
-    throw new Error(data.error || message || `HTTP ${res.status}`);
+    const nestMessage = typeof data.statusCode === "number" ? message : undefined;
+    throw new Error(nestMessage || data.error || message || `HTTP ${res.status}`);
   }
   return data;
 }
