@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { apiFetch } from "@/lib/api";
 import { dateTime, Notice, PageHead, useLoad } from "@/components/ops";
 
-type Account = { holderName: string; documentMasked: string; pixKeyType: string; pixKeyMasked: string; settlement: "MANUAL" | "AUTOMATIC_SPLIT"; updatedAt: string };
+type Account = { holderName: string; documentMasked: string; pixKeyType: string; pixKeyMasked: string; settlement: "MANUAL" | "AUTOMATIC_SPLIT"; subaccountStatus: "NONE" | "PENDING" | "APPROVED"; subaccountAvailable: boolean; updatedAt: string };
 type Payload = { available: boolean; account: Account | null };
 
 const KEY_TYPES: Record<string, string> = { CPF: "CPF", CNPJ: "CNPJ", EMAIL: "E-mail", PHONE: "Celular", EVP: "Chave aleatória" };
@@ -35,6 +35,22 @@ export default function RecebimentosPage() {
     } finally { setBusy(false); }
   }
 
+  const [auto, setAuto] = useState({ mobilePhone: "", incomeValue: "", postalCode: "", address: "", addressNumber: "", complement: "", province: "", birthDate: "", companyType: "LIMITED" });
+  const [autoBusy, setAutoBusy] = useState(false);
+  const setA = (key: keyof typeof auto) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => setAuto((prev) => ({ ...prev, [key]: e.target.value }));
+
+  async function createAuto(event: React.FormEvent) {
+    event.preventDefault();
+    setAutoBusy(true); setFail(""); setInfo("");
+    try {
+      await apiFetch("/api/v1/payout-account/subaccount", { method: "POST", json: { ...auto, incomeValue: Number(auto.incomeValue.replace(",", ".")) } });
+      setInfo("Conta de recebimento criada. Conclua a verificação pelo e-mail que o Asaas enviou.");
+      reload();
+    } catch (e) {
+      setFail(e instanceof Error ? e.message : "Não foi possível criar a conta");
+    } finally { setAutoBusy(false); }
+  }
+
   const account = data?.account;
   return (
     <main className="panel-page">
@@ -53,6 +69,32 @@ export default function RecebimentosPage() {
           </dl>
           <button type="button" className="btn btn-secondary btn-sm" onClick={() => setEditing(true)}>Alterar dados</button>
         </section>
+      ) : null}
+      {account && !editing && account.subaccountStatus === "PENDING" ? (
+        <p className="panel-muted-note" role="status">Recebimento automático em análise: conclua o cadastro pelo e-mail que o Asaas enviou. Enquanto isso, o repasse continua manual.</p>
+      ) : null}
+      {account && !editing && account.subaccountStatus === "NONE" && account.subaccountAvailable ? (
+        <form className="panel-card-block" onSubmit={createAuto} style={{ display: "grid", gap: "0.75rem", maxWidth: 480 }}>
+          <h2>Ativar recebimento automático</h2>
+          <p className="panel-muted-note">O Asaas cria uma conta em seu nome e cada venda paga é dividida na hora: sua parte vai para você e a taxa da plataforma fica com a Dropmai. O Asaas pode pedir documentos para liberar a conta.</p>
+          <label>Celular com DDD <input className="field-input" value={auto.mobilePhone} onChange={setA("mobilePhone")} inputMode="tel" maxLength={16} required /></label>
+          {account.documentMasked.length > 11 ? (
+            <label>Tipo de empresa
+              <select className="field-input" value={auto.companyType} onChange={setA("companyType")}>
+                <option value="MEI">MEI</option><option value="LIMITED">Ltda</option><option value="INDIVIDUAL">Empresário individual</option><option value="ASSOCIATION">Associação</option>
+              </select>
+            </label>
+          ) : (
+            <label>Data de nascimento <input className="field-input" type="date" value={auto.birthDate} onChange={setA("birthDate")} required /></label>
+          )}
+          <label>Faturamento ou renda mensal (R$) <input className="field-input" value={auto.incomeValue} onChange={setA("incomeValue")} inputMode="decimal" required /></label>
+          <label>CEP <input className="field-input" value={auto.postalCode} onChange={setA("postalCode")} inputMode="numeric" maxLength={9} required /></label>
+          <label>Rua <input className="field-input" value={auto.address} onChange={setA("address")} maxLength={120} required /></label>
+          <label>Número <input className="field-input" value={auto.addressNumber} onChange={setA("addressNumber")} maxLength={20} required /></label>
+          <label>Complemento (opcional) <input className="field-input" value={auto.complement} onChange={setA("complement")} maxLength={60} /></label>
+          <label>Bairro <input className="field-input" value={auto.province} onChange={setA("province")} maxLength={80} required /></label>
+          <div><button type="submit" className="btn btn-primary" disabled={autoBusy}>{autoBusy ? "Criando…" : "Criar conta de recebimento"}</button></div>
+        </form>
       ) : null}
       {data?.available && (!account || editing) ? (
         <form className="panel-card-block" onSubmit={save} style={{ display: "grid", gap: "0.75rem", maxWidth: 480 }}>
