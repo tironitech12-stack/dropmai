@@ -1,6 +1,6 @@
 "use client";
 
-import { imageField } from "@/puck/image-field";
+import { themeVariant, THEME_LOOK } from "@/lib/theme-looks";
 import type { CSSProperties } from "react";
 import type { Config } from "@puckeditor/core";
 import {
@@ -31,8 +31,8 @@ export type DropmaiPuckProps = {
   AnnouncementBar: { text: string };
   PromoBar: { text: string; code: string };
   BenefitStrip: { items: string };
-  StoreHeader: { brandName: string; showNav: boolean };
-  MegaHeader: { brandName: string; links: string; showSearch: boolean };
+  StoreHeader: { brandName: string; showNav: boolean; logoUrl?: string };
+  MegaHeader: { brandName: string; links: string; showSearch: boolean; logoUrl?: string };
   MarqueeStrip: { text: string };
   HeroSection: {
     eyebrow: string;
@@ -93,7 +93,15 @@ export type DropmaiRootProps = {
   muted: string;
   headingFont: string;
   bodyFont: string;
+  /** Layout style chosen by the seller; empty = the theme's own. */
+  look?: string;
 };
+
+function lookClass(look: string | undefined, themeId: string | undefined) {
+  const value = look || THEME_LOOK[themeId || ""];
+  const variant = themeVariant(themeId || "");
+  return value ? `dm-look dm-look-${value}${variant ? ` dm-var-${variant}` : ""}` : "";
+}
 
 export const dropmaiPuckConfig: Config<DropmaiPuckProps, DropmaiRootProps> = {
   root: {
@@ -163,7 +171,7 @@ export const dropmaiPuckConfig: Config<DropmaiPuckProps, DropmaiRootProps> = {
     },
     render: ({ children, ...root }) => (
       <div
-        className={`dm-store dm-theme-${root.themeId || "vitrine"}`}
+        className={`dm-store dm-theme-${root.themeId || "vitrine"} ${lookClass(root.look, root.themeId)}`}
         style={
           {
             "--dm-primary": root.primary,
@@ -292,7 +300,7 @@ export const dropmaiPuckConfig: Config<DropmaiPuckProps, DropmaiRootProps> = {
             { label: "Sim", value: true },
           ],
         },
-        imageUrl: imageField("Imagem de fundo (envie a sua foto)"),
+        imageUrl: { type: "text", label: "Imagem de fundo (envie a sua foto)" },
       },
       defaultProps: {
         eyebrow: "Loja Dropmai",
@@ -353,7 +361,7 @@ export const dropmaiPuckConfig: Config<DropmaiPuckProps, DropmaiRootProps> = {
             { label: "Direita", value: "right" },
           ],
         },
-        imageUrl: imageField("Imagem (envie a sua foto)"),
+        imageUrl: { type: "text", label: "Imagem (envie a sua foto)" },
       },
       defaultProps: {
         heading: "Destaque da coleção",
@@ -373,7 +381,7 @@ export const dropmaiPuckConfig: Config<DropmaiPuckProps, DropmaiRootProps> = {
           type: "textarea",
           label: "Tiles (separados por |)",
         },
-        imageUrls: imageField("Imagens (envie as suas fotos)", true),
+        imageUrls: { type: "textarea", label: "Imagens" },
       },
       defaultProps: {
         title: "Categorias",
@@ -501,7 +509,7 @@ export const dropmaiPuckConfig: Config<DropmaiPuckProps, DropmaiRootProps> = {
           type: "textarea",
           label: "Legendas (separadas por |, até 3)",
         },
-        imageUrls: imageField("Imagens (envie as suas fotos)", true),
+        imageUrls: { type: "textarea", label: "Imagens" },
       },
       defaultProps: {
         title: "Colagem",

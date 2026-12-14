@@ -27,7 +27,8 @@ export function StorefrontPuck({
 }: Props) {
   return (
     <StorefrontRuntimeProvider value={{ storeName, storeSlug, products, ordersEnabled, pages, pageBase }}>
-      <Render config={dropmaiPuckConfig} data={data} />
+      {/* Sections the seller chose to hide stay saved but are not shown. */}
+      <Render config={dropmaiPuckConfig} data={{ ...data, content: data.content.filter((b) => !(b.props as { hidden?: boolean }).hidden) }} />
     </StorefrontRuntimeProvider>
   );
 }

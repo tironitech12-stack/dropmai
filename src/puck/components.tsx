@@ -50,9 +50,11 @@ export function BenefitStrip({
 
 export function StoreHeader({
   brandName,
+  logoUrl,
   showNav,
 }: {
   brandName: string;
+  logoUrl?: string;
   showNav: boolean;
 }) {
   const { storeSlug, storeName } = useStorefrontRuntime();
@@ -61,7 +63,7 @@ export function StoreHeader({
     <header className="dm-header">
       <div className="dm-header-inner">
         <a href={`/loja/${storeSlug}`} className="dm-brand">
-          <span className="dm-brand-name">{name}</span>
+          {logoUrl ? <img className="dm-logo" src={logoUrl} alt={name} /> : <span className="dm-brand-name">{name}</span>}
         </a>
         {showNav ? (
           <nav className="dm-nav" aria-label="Principal">
@@ -195,10 +197,12 @@ export function StoreFooter({ text }: { text: string }) {
 
 export function MegaHeader({
   brandName,
+  logoUrl,
   links,
   showSearch,
 }: {
   brandName: string;
+  logoUrl?: string;
   links: string;
   showSearch: boolean;
 }) {
@@ -220,7 +224,7 @@ export function MegaHeader({
           ))}
         </nav>
         <a href={`/loja/${storeSlug}`} className="dm-brand">
-          <span className="dm-brand-name">{name}</span>
+          {logoUrl ? <img className="dm-logo" src={logoUrl} alt={name} /> : <span className="dm-brand-name">{name}</span>}
         </a>
         {showSearch ? (
           <div className="dm-mega-search" aria-hidden>
@@ -459,8 +463,7 @@ export function CollectionTiles({
     .slice(0, 6);
   const imgs = String(imageUrls || "")
     .split("|")
-    .map((s) => s.trim())
-    .filter(Boolean);
+    .map((s) => s.trim());
   if (!items.length) return null;
   return (
     <section className="dm-tiles">
@@ -559,8 +562,7 @@ export function Collage({
     .slice(0, 3);
   const imgs = String(imageUrls || "")
     .split("|")
-    .map((s) => s.trim())
-    .filter(Boolean);
+    .map((s) => s.trim());
   const cells = [0, 1, 2].map((i) => ({
     caption: caps[i] || "",
     image: imgs[i] || `/hero-${(i % 3) + 1}.jpg`,

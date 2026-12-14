@@ -15,7 +15,8 @@ export type ThemeNiche =
   | "cinema"
   | "decor"
   | "kitchen"
-  | "kids";
+  | "kids"
+  | "fashion" | "jewelry" | "health" | "food" | "stationery" | "books" | "pet" | "sport" | "garden";
 
 const THEME_NICHE: Record<string, ThemeNiche> = {
   vitrine: "retail",
@@ -42,6 +43,34 @@ const THEME_NICHE: Record<string, ThemeNiche> = {
   monge: "kitchen",
   impecavel: "beauty",
   oficina: "tools",
+  bordado: "fashion",
+  petalas: "beauty",
+  horta: "kitchen",
+  circuito: "tech",
+  patinhas: "pet",
+  arena: "sport",
+  brincar: "kids",
+  garagem: "tools",
+  passarela: "fashion",
+  trico: "fashion",
+  lapidar: "jewelry",
+  brilho: "jewelry",
+  aurora: "beauty",
+  equilibrio: "health",
+  vital: "health",
+  sabor: "food",
+  cafeteria: "food",
+  caderno: "stationery",
+  escritorio: "stationery",
+  estante: "books",
+  hobby: "books",
+  quintal: "garden",
+  aventura: "outdoor",
+  aconchego: "decor",
+  noturno: "tech",
+  focinho: "pet",
+  giro: "sport",
+  recreio: "gift",
 };
 
 const NICHE_PRODUCT_TITLES: Record<ThemeNiche, string[]> = {
@@ -165,6 +194,15 @@ const NICHE_PRODUCT_TITLES: Record<ThemeNiche, string[]> = {
     "Kit Desenho",
     "Pelúcia Mini",
   ],
+  fashion: ["Vestido Midi", "Camisa Linho", "Jaqueta Leve", "Calça Reta", "Bolsa Tiracolo", "Lenço Estampado"],
+  jewelry: ["Colar Delicado", "Brinco Argola", "Anel Solitário", "Pulseira Elos", "Relógio Clássico", "Conjunto Pérolas"],
+  health: ["Tapete de Yoga", "Garrafa Infusora", "Massageador Cervical", "Difusor de Aromas", "Faixa Elástica", "Kit Bem-estar"],
+  food: ["Café Especial 250g", "Kit Temperos", "Azeite Extra Virgem", "Chá Calmante", "Mel Silvestre", "Cesta Gourmet"],
+  stationery: ["Caderno Pontilhado", "Kit Canetas", "Planner Semanal", "Organizador de Mesa", "Marcadores Pastel", "Bloco Adesivo"],
+  books: ["Box de Romances", "Jogo de Tabuleiro", "Kit Aquarela", "Quebra-cabeça 1000", "Luminária de Leitura", "Diário Capa Dura"],
+  pet: ["Cama Pet", "Brinquedo Mordedor", "Coleira Ajustável", "Comedouro Duplo", "Arranhador", "Bolsa de Transporte"],
+  sport: ["Halter Ajustável", "Corda de Pular", "Luva de Treino", "Squeeze 700ml", "Faixa de Resistência", "Mochila Esportiva"],
+  garden: ["Vaso Autoirrigável", "Kit Jardinagem", "Regador Compacto", "Luminária Solar", "Sementes de Temperos", "Mangueira Retrátil"],
 };
 
 /** Cropped Unsplash CDN URL — works in CSS background + <img>, no Next image config. */
@@ -337,6 +375,105 @@ const NICHE_PHOTOS: Record<ThemeNiche, { hero: string; products: string[] }> = {
       u("photo-1596461404969-9ae70f2830c1"),
       u("photo-1587654780291-39c9404d746b"),
       u("photo-1516627145497-ae6968895b74"),
+    ],
+  },
+  fashion: {
+    hero: u("photo-1445205170230-053b83016050", 1400),
+    products: [
+      u("photo-1483985988355-763728e1935b"),
+      u("photo-1515886657613-9f3515b0c78f"),
+      u("photo-1496747611176-843222e1e57c"),
+      u("photo-1469334031218-e382a71b716b"),
+      u("photo-1489987707025-afc232f7ea0f"),
+      u("photo-1445205170230-053b83016050"),
+    ],
+  },
+  jewelry: {
+    hero: u("photo-1515562141207-7a88fb7ce338", 1400),
+    products: [
+      u("photo-1611591437281-460bfbe1220a"),
+      u("photo-1599643478518-a784e5dc4c8f"),
+      u("photo-1605100804763-247f67b3557e"),
+      u("photo-1602173574767-37ac01994b2a"),
+      u("photo-1515562141207-7a88fb7ce338"),
+      u("photo-1611591437281-460bfbe1220a"),
+    ],
+  },
+  health: {
+    hero: u("photo-1506126613408-eca07ce68773", 1400),
+    products: [
+      u("photo-1544367567-0f2fcb009e0b"),
+      u("photo-1518611012118-696072aa579a"),
+      u("photo-1556228720-195a672e8a03"),
+      u("photo-1506126613408-eca07ce68773"),
+      u("photo-1544367567-0f2fcb009e0b"),
+      u("photo-1556228720-195a672e8a03"),
+    ],
+  },
+  food: {
+    hero: u("photo-1542838132-92c53300491e", 1400),
+    products: [
+      u("photo-1504674900247-0877df9cc836"),
+      u("photo-1509042239860-f550ce710b93"),
+      u("photo-1447933601403-0c6688de566e"),
+      u("photo-1495474472287-4d71bcdd2085"),
+      u("photo-1542838132-92c53300491e"),
+      u("photo-1504674900247-0877df9cc836"),
+    ],
+  },
+  stationery: {
+    hero: u("photo-1456735190827-d1262f71b8a3", 1400),
+    products: [
+      u("photo-1531346878377-a5be20888e57"),
+      u("photo-1517842645767-c639042777db"),
+      u("photo-1456735190827-d1262f71b8a3"),
+      u("photo-1531346878377-a5be20888e57"),
+      u("photo-1517842645767-c639042777db"),
+      u("photo-1531346878377-a5be20888e57"),
+    ],
+  },
+  books: {
+    hero: u("photo-1524995997946-a1c2e315a42f", 1400),
+    products: [
+      u("photo-1495446815901-a7297e633e8d"),
+      u("photo-1512820790803-83ca734da794"),
+      u("photo-1524995997946-a1c2e315a42f"),
+      u("photo-1495446815901-a7297e633e8d"),
+      u("photo-1512820790803-83ca734da794"),
+      u("photo-1495446815901-a7297e633e8d"),
+    ],
+  },
+  pet: {
+    hero: u("photo-1548199973-03cce0bbc87b", 1400),
+    products: [
+      u("photo-1587300003388-59208cc962cb"),
+      u("photo-1514888286974-6c03e2ca1dba"),
+      u("photo-1583337130417-3346a1be7dee"),
+      u("photo-1450778869180-41d0601e046e"),
+      u("photo-1587300003388-59208cc962cb"),
+      u("photo-1514888286974-6c03e2ca1dba"),
+    ],
+  },
+  sport: {
+    hero: u("photo-1517836357463-d25dfeac3438", 1400),
+    products: [
+      u("photo-1571019613454-1cb2f99b2d8b"),
+      u("photo-1518611012118-696072aa579a"),
+      u("photo-1461896836934-ffe607ba8211"),
+      u("photo-1517836357463-d25dfeac3438"),
+      u("photo-1571019613454-1cb2f99b2d8b"),
+      u("photo-1461896836934-ffe607ba8211"),
+    ],
+  },
+  garden: {
+    hero: u("photo-1416879595882-3373a0480b5b", 1400),
+    products: [
+      u("photo-1585320806297-9794b3e4eeae"),
+      u("photo-1466692476868-aef1dfb1e735"),
+      u("photo-1416879595882-3373a0480b5b"),
+      u("photo-1585320806297-9794b3e4eeae"),
+      u("photo-1466692476868-aef1dfb1e735"),
+      u("photo-1416879595882-3373a0480b5b"),
     ],
   },
 };
