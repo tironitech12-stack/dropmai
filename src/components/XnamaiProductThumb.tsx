@@ -95,41 +95,6 @@ export function XnamaiProductThumb({ product }: Props) {
     setFailed(false);
   }, [initial]);
 
-  // Background upgrade only for legacy proxy URLs — never invent a photo
-  // when API sent null (wrong-color variants stay blank).
-  useEffect(() => {
-    if (!src || isCdnUrl(src) || !isProxyUrl(src)) return;
-    let cancelled = false;
-    const productId = product.externalId || product.id;
-    const timers = [1200, 3500].map((ms) =>
-      window.setTimeout(async () => {
-        const forced = buildProxyUrl(productId, {
-          sku: product.sku,
-          title: product.title,
-          force: true,
-        });
-        try {
-          const res = await fetch(forced, { method: "GET", cache: "no-store" });
-          const ct = res.headers.get("content-type") || "";
-          if (cancelled || !res.ok) return;
-          if (/image\/(jpeg|jpg|png|webp|gif)/i.test(ct)) {
-            setSrc(forced);
-            setFailed(false);
-          } else {
-            // SVG placeholder / miss → blank tile
-            setFailed(true);
-          }
-        } catch {
-          /* ignore */
-        }
-      }, ms),
-    );
-    return () => {
-      cancelled = true;
-      timers.forEach((t) => window.clearTimeout(t));
-    };
-  }, [src, product.externalId, product.id, product.sku, product.title]);
-
   if (failed || !src) {
     // Soft neutral tile — avoid broken-icon glyph. Prefer photos via BE resolve.
     return <div className="xn-thumb xn-thumb-fallback" aria-hidden />;

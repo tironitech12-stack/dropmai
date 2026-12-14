@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ImportToStoreButton } from "@/components/ImportToStoreModal";
-import { XnamaiCatalogRefresh } from "@/components/XnamaiCatalogRefresh";
+import { LinkPending } from "@/components/LinkPending";
 import { XnamaiProductThumb } from "@/components/XnamaiProductThumb";
 import { apiFetchServer } from "@/lib/api-server";
 
@@ -103,7 +103,6 @@ export default async function FornecedorXnamaiPage({ searchParams }: PageProps) 
 
   return (
     <main className="panel-page">
-      <XnamaiCatalogRefresh />
       <div className="panel-page-head">
         <div>
           <p className="panel-eyebrow">Fornecedores</p>
@@ -194,6 +193,7 @@ export default async function FornecedorXnamaiPage({ searchParams }: PageProps) 
                 className={`xn-cat${categoryId ? "" : " is-active"}`}
               >
                 Todas
+                <LinkPending />
               </Link>
               {categories.slice(0, 40).map((c) => (
                 <Link
@@ -203,6 +203,7 @@ export default async function FornecedorXnamaiPage({ searchParams }: PageProps) 
                 >
                   {c.name}
                   <span>{c.count}</span>
+                  <LinkPending />
                 </Link>
               ))}
             </nav>
@@ -248,6 +249,7 @@ export default async function FornecedorXnamaiPage({ searchParams }: PageProps) 
                   href={hrefFor({ page: page - 1 })}
                 >
                   Anterior
+                  <LinkPending />
                 </Link>
               ) : (
                 <span />
@@ -261,6 +263,7 @@ export default async function FornecedorXnamaiPage({ searchParams }: PageProps) 
                   href={hrefFor({ page: page + 1 })}
                 >
                   Próxima
+                  <LinkPending />
                 </Link>
               ) : (
                 <span />

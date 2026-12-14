@@ -1054,6 +1054,49 @@ textarea.field-input:-webkit-autofill:focus {
     linear-gradient(145deg, #d9e7f2, #eef2f5 55%, #dce8df);
 }
 
+.xn-skeleton span {
+  height: 0.8rem;
+  border-radius: 6px;
+  background: #eef2f5;
+}
+
+.xn-skeleton span:last-child {
+  width: 55%;
+}
+
+.xn-skeleton > * {
+  animation: xn-pulse 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes xn-pulse {
+  to {
+    opacity: 0.45;
+  }
+}
+
+.link-pending {
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  margin-left: 0.4em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: link-spin 0.7s linear infinite;
+}
+
+@keyframes link-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xn-skeleton > * {
+    animation: none;
+  }
+}
+
 .xn-card-body {
   display: grid;
   gap: 0.25rem;
