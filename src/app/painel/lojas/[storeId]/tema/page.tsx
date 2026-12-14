@@ -1,9 +1,20 @@
 "use client";
 
-import { useParams } from "next/navigation";
+import { useParams, useSearchParams } from "next/navigation";
+import { Suspense } from "react";
 import { ThemeEditor } from "@/components/theme-editor/ThemeEditor";
 
-export default function ThemeEditorPage() {
+/** ?testar=<tema> opens another theme on a draft, without changing the published store. */
+function Editor() {
   const params = useParams<{ storeId: string }>();
-  return <ThemeEditor storeId={params.storeId} />;
+  const tryTheme = useSearchParams().get("testar") ?? undefined;
+  return <ThemeEditor key={tryTheme ?? "live"} storeId={params.storeId} tryTheme={tryTheme} />;
+}
+
+export default function ThemeEditorPage() {
+  return (
+    <Suspense>
+      <Editor />
+    </Suspense>
+  );
 }

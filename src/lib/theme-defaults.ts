@@ -1,3 +1,4 @@
+import { proTheme } from "@/themes-pro/catalog";
 import type { ThemeSettings } from "@/lib/themes";
 import { THEMATIC_PRESETS } from "@/lib/thematic-presets";
 import { NICHE_THEMES } from "@/lib/niche-themes";
@@ -183,7 +184,10 @@ export function buildDefaultSettingsClient(
   storeName: string,
   logoUrl?: string | null,
 ): ThemeSettings {
-  const preset = PRESETS[themeId] ?? PRESETS.vitrine;
+  const pro = proTheme(themeId);
+  const preset = pro
+    ? { ...PRESETS.vitrine, tagline: pro.segment, colors: pro.colors }
+    : (PRESETS[themeId] ?? PRESETS.vitrine);
 
   return {
     brand: {

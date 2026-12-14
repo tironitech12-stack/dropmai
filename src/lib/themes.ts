@@ -1,4 +1,5 @@
 import { thematicMetaList } from "@/lib/thematic-presets";
+import { PRO_THEMES, proTheme } from "@/themes-pro/catalog";
 import { NICHE_THEMES, THEME_NICHES } from "@/lib/niche-themes";
 
 export type ThemeSectionType =
@@ -59,7 +60,8 @@ export type ThemeDefinition = {
   id: string;
   name: string;
   tagline: string;
-  free: true;
+  free: boolean;
+  priceCents?: number;
   previewAccent: string;
   previewAccent2?: string;
   niche?: string;
@@ -117,13 +119,17 @@ const BASE_THEME_META: ThemeDefinition[] = [
 ];
 
 export const THEME_META: ThemeDefinition[] = [
+  ...PRO_THEMES.map((t) => ({
+    id: t.id, name: t.name, tagline: t.tagline, free: false, priceCents: t.priceCents,
+    previewAccent: t.accent, previewAccent2: t.accent2,
+  })),
   ...BASE_THEME_META,
   ...thematicMetaList(),
   ...NICHE_THEMES.map((t) => ({
     id: t.id, name: t.name, tagline: t.tagline, free: true as const,
     previewAccent: t.previewAccent, previewAccent2: t.previewAccent2,
   })),
-].map((t) => ({ ...t, niche: THEME_NICHES[t.id] ?? "Geral" }));
+].map((t) => ({ ...t, niche: proTheme(t.id)?.segment ?? THEME_NICHES[t.id] ?? "Geral" }));
 
 export function themeMeta(themeId: string) {
   return THEME_META.find((t) => t.id === themeId) ?? THEME_META[0];

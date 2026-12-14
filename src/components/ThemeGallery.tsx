@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import { ThemeApplyButton } from "@/components/ThemeApplyButton";
 import { ThemeThumb } from "@/components/ThemeThumb";
@@ -48,9 +49,11 @@ export function ThemeGallery({ themes, storeId, activeId, addedIds }: Props) {
               </div>
               <div className="dm-theme-card-body">
                 <strong>{theme.name}</strong>
-                <span className="xn-meta">{theme.niche || "Geral"} · {inLibrary ? "Na biblioteca" : "Gratuito"}</span>
+                <span className="xn-meta">{theme.niche || "Geral"} · {inLibrary ? "Na biblioteca" : theme.free ? "Gratuito" : "Pago"}</span>
                 <p>{theme.tagline}</p>
-                <ThemeApplyButton storeId={storeId} themeId={theme.id} active={activeId === theme.id} inLibrary={inLibrary} showPreview />
+                {theme.free || inLibrary || activeId === theme.id
+                  ? <ThemeApplyButton storeId={storeId} themeId={theme.id} active={activeId === theme.id} inLibrary={inLibrary} showPreview />
+                  : <div className="dm-theme-card-actions"><Link href={`/painel/temas?tema=${theme.id}`} className="btn btn-sm btn-primary">Ver na loja de temas</Link></div>}
               </div>
             </article>
           );

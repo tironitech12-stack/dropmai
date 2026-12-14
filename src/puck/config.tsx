@@ -1,5 +1,9 @@
 "use client";
 
+import { PRO_FONT_CLASSES } from "@/themes-pro/fonts";
+import { proTheme } from "@/themes-pro/catalog";
+import { PRO_SECTIONS } from "@/themes-pro/registry";
+
 import { themeVariant, THEME_LOOK } from "@/lib/theme-looks";
 import type { CSSProperties } from "react";
 import type { Config } from "@puckeditor/core";
@@ -103,7 +107,7 @@ function lookClass(look: string | undefined, themeId: string | undefined) {
   return value ? `dm-look dm-look-${value}${variant ? ` dm-var-${variant}` : ""}` : "";
 }
 
-export const dropmaiPuckConfig: Config<DropmaiPuckProps, DropmaiRootProps> = {
+const baseConfig: Config<DropmaiPuckProps, DropmaiRootProps> = {
   root: {
     fields: {
       themeId: { type: "text", label: "ID do tema" },
@@ -171,7 +175,9 @@ export const dropmaiPuckConfig: Config<DropmaiPuckProps, DropmaiRootProps> = {
     },
     render: ({ children, ...root }) => (
       <div
-        className={`dm-store dm-theme-${root.themeId || "vitrine"} ${lookClass(root.look, root.themeId)}`}
+        className={proTheme(root.themeId || "")
+          ? `dm-store dm-pro dm-theme-${root.themeId} ${PRO_FONT_CLASSES[root.themeId || ""] ?? ""}`
+          : `dm-store dm-theme-${root.themeId || "vitrine"} ${lookClass(root.look, root.themeId)}`}
         style={
           {
             "--dm-primary": root.primary,
@@ -562,3 +568,16 @@ export const dropmaiPuckConfig: Config<DropmaiPuckProps, DropmaiRootProps> = {
     },
   },
 };
+
+/* Signature themes bring their own sections; they render through the same pipeline as every other block. */
+const proComponents = Object.fromEntries(
+  Object.entries(PRO_SECTIONS).map(([type, { component: Section }]) => [
+    type,
+    { fields: {}, render: (props: Record<string, unknown>) => <Section {...(props as Record<string, never>)} /> },
+  ]),
+);
+
+export const dropmaiPuckConfig = {
+  ...baseConfig,
+  components: { ...baseConfig.components, ...proComponents },
+} as Config<DropmaiPuckProps, DropmaiRootProps>;

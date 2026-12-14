@@ -63,6 +63,11 @@ export function PanelShell({ user, stores, children }: PanelShellProps) {
             !path.startsWith("/painel/lojas/nova")),
       },
       {
+        href: "/painel/temas",
+        label: "Loja de temas",
+        icon: IconMonitor,
+      },
+      {
         href: "/painel/canais/marketplaces",
         label: "Marketplaces",
         icon: IconGlobe,

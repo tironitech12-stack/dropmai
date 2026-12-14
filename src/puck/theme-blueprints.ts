@@ -9,6 +9,8 @@ import type { ThemeSettings } from "@/lib/themes";
 import { isDenseTheme } from "@/lib/themes";
 import { THEME_LOOK, themeVariant, type Look } from "@/lib/theme-looks";
 import { NICHE_THEMES } from "@/lib/niche-themes";
+import { proTheme } from "@/themes-pro/catalog";
+import { PRO_SECTIONS } from "@/themes-pro/registry";
 
 type Block = {
   type: keyof DropmaiPuckProps;
@@ -293,6 +295,14 @@ export function blueprintBlocks(
 ): Block[] {
   const c = baseCtx(storeName, themeId, settings);
   const brand = c.settings.brand.name || storeName;
+
+  const pro = proTheme(themeId);
+  if (pro) {
+    return pro.sections.map((type) => ({
+      type: type as Block["type"],
+      props: { ...PRO_SECTIONS[type].fresh, id: uid(type) },
+    }));
+  }
 
   const look = THEME_LOOK[themeId] ?? "suave";
   return vary(c, lookBlocks(c, brand, look, themeId), themeVariant(themeId));

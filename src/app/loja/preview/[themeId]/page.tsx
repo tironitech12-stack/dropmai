@@ -13,7 +13,7 @@ import { notFound } from "next/navigation";
 
 type Props = {
   params: Promise<{ themeId: string }>;
-  searchParams: Promise<{ storeId?: string }>;
+  searchParams: Promise<{ storeId?: string; demo?: string }>;
 };
 
 export const dynamicParams = true;
@@ -43,7 +43,9 @@ export default async function ThemePreviewPage({
 
   let storeId = query.storeId?.trim() || "";
   let active = false;
-  if (!storeId) {
+  // demo=1 is the frame inside the theme shop: just the storefront.
+  const demo = query.demo === "1";
+  if (!storeId && !demo) {
     try {
       const data = await apiFetchServer<{ stores: StoreSummary[] }>(
         "/api/v1/stores",
@@ -66,12 +68,14 @@ export default async function ThemePreviewPage({
         products={products}
         data={puckData}
       />
-      <ThemePreviewChrome
-        themeId={themeId}
-        themeName={theme.name}
-        storeId={storeId || undefined}
-        active={active}
-      />
+      {!demo && (
+        <ThemePreviewChrome
+          themeId={themeId}
+          themeName={theme.name}
+          storeId={storeId || undefined}
+          active={active}
+        />
+      )}
     </div>
   );
 }

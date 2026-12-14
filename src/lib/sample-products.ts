@@ -1,4 +1,5 @@
 import type { ProductRow } from "@/lib/api";
+import { demoProducts, proTheme } from "@/themes-pro/catalog";
 import {
   nicheProductTitles,
   themeProductImages,
@@ -9,6 +10,8 @@ export function sampleProductsForTheme(
   themeId: string,
   count = 8,
 ): ProductRow[] {
+  const pro = proTheme(themeId);
+  if (pro) return demoProducts(pro).slice(0, count);
   const images = themeProductImages(themeId, count);
   const titles = nicheProductTitles(themeId);
   return Array.from({ length: count }, (_, i) => ({

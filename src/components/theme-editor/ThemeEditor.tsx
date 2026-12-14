@@ -14,7 +14,11 @@ import { buildDefaultPuckData, ensurePuckRootProps, isPuckData, type DropmaiPuck
 import { StorefrontRuntimeProvider } from "@/puck/storefront-context";
 import { FieldControl } from "./Fields";
 import { PhotoPicker } from "./PhotoPicker";
-import { SECTIONS } from "./schema";
+import { PRO_SECTIONS } from "@/themes-pro/registry";
+import { THEME_META } from "@/lib/themes";
+import { SECTIONS as BASE_SECTIONS, type SectionInfo } from "./schema";
+
+const SECTIONS: Record<string, SectionInfo> = { ...BASE_SECTIONS, ...PRO_SECTIONS };
 
 type Block = { type: string; props: Record<string, unknown> & { id: string; hidden?: boolean } };
 type Root = Record<string, string>;
@@ -43,7 +47,12 @@ const toPage = (data: DropmaiPuckData): Page => ({
 });
 const toData = (page: Page) => ({ root: { props: page.root }, content: page.blocks }) as unknown as DropmaiPuckData;
 
-export function ThemeEditor({ storeId }: { storeId: string }) {
+/** Unpublished page kept on the server; visitors never see it. */
+type Draft = { themeId: string; themeSettings: ThemeSettings };
+
+export function ThemeEditor({ storeId, tryTheme }: { storeId: string; tryTheme?: string }) {
+  const [owned, setOwned] = useState<string[]>([]);
+  const [draftNote, setDraftNote] = useState<Draft | null>(null);
   const [store, setStore] = useState<StoreSummary | null>(null);
   const [settings, setSettings] = useState<ThemeSettings | null>(null);
   const [page, setPage] = useState<Page | null>(null);
@@ -66,9 +75,23 @@ export function ThemeEditor({ storeId }: { storeId: string }) {
     let alive = true;
     apiFetch<{ store: StoreSummary }>(`/api/v1/stores/${storeId}`)
       .then(async ({ store: s }) => {
+        const library = await apiFetch<{ owned: string[]; draft: Draft | null }>(`/api/v1/stores/${storeId}/themes`)
+          .catch(() => ({ owned: [] as string[], draft: null }));
         if (!alive) return;
-        const themeId = s.themeId || "vitrine";
-        const next = s.themeSettings ?? buildDefaultSettingsClient(themeId, s.name, s.logoUrl);
+        setOwned(library.owned);
+        const liveId = s.themeId || "vitrine";
+        const testing = tryTheme && tryTheme !== liveId && THEME_META.some((t) => t.id === tryTheme) ? tryTheme : "";
+        const themeId = testing || liveId;
+        const draft = library.draft?.themeId === themeId ? library.draft : null;
+        if (!testing) setDraftNote(draft);
+        // Trying another theme starts from its draft, or from the model with the store's own brand.
+        const fresh = () => {
+          const model = buildDefaultSettingsClient(themeId, s.name, s.logoUrl);
+          return { ...model, brand: s.themeSettings?.brand ?? model.brand };
+        };
+        const next = testing
+          ? draft?.themeSettings ?? fresh()
+          : s.themeSettings ?? buildDefaultSettingsClient(themeId, s.name, s.logoUrl);
         const raw = isPuckData(next.puck) ? (next.puck as DropmaiPuckData) : buildDefaultPuckData(s.name, themeId, next);
         const loaded = toPage(ensurePuckRootProps(raw, themeId, next));
         setStore(s);
@@ -80,7 +103,7 @@ export function ThemeEditor({ storeId }: { storeId: string }) {
       })
       .catch((e) => alive && setError(e instanceof Error ? e.message : "Falha ao carregar"));
     return () => { alive = false; };
-  }, [storeId]);
+  }, [storeId, tryTheme]);
 
   const dirty = Boolean(page) && JSON.stringify(page) !== saved;
   useEffect(() => {
@@ -114,7 +137,11 @@ export function ThemeEditor({ storeId }: { storeId: string }) {
       </div>, document.body);
   }
 
-  const themeId = store.themeId || "vitrine";
+  const liveId = store.themeId || "vitrine";
+  const themeId = tryTheme && THEME_META.some((t) => t.id === tryTheme) ? tryTheme : liveId;
+  const testing = themeId !== liveId;
+  const price = themeMeta(themeId).priceCents ?? 0;
+  const locked = price > 0 && !owned.includes(themeId);
   const patchBlock = (id: string, patch: Record<string, unknown>) =>
     setPage((p) => p && { ...p, blocks: p.blocks.map((b) => (b.props.id === id ? { ...b, props: { ...b.props, ...patch } } : b)) });
   const setRoot = (patch: Root) => setPage((p) => p && { ...p, root: { ...p.root, ...patch } });
@@ -151,18 +178,40 @@ export function ThemeEditor({ storeId }: { storeId: string }) {
     setSelected(null);
   };
 
-  async function publish() {
-    if (!store || !settings || !page) return;
-    setStatus("Publicando...");
-    setError("");
+  const compose = (): ThemeSettings | null => {
+    if (!store || !settings || !page) return null;
     const r = page.root;
-    const merged: ThemeSettings = {
+    return {
       ...settings,
       brand: { ...settings.brand, name: store.name },
       colors: { primary: r.primary, secondary: r.secondary, background: r.background, surface: r.surface, text: r.text, muted: r.muted },
       typography: { heading: r.headingFont, body: r.bodyFont },
       puck: toData(page),
     };
+  };
+
+  async function saveDraft() {
+    const merged = compose();
+    if (!merged) return;
+    setStatus("Guardando...");
+    setError("");
+    try {
+      await apiFetch(`/api/v1/stores/${storeId}/theme/draft`, { method: "PUT", json: { themeId, themeSettings: merged } });
+      setSaved(JSON.stringify(page));
+      setDraftNote(null);
+      setStatus("Rascunho guardado. A loja publicada não mudou.");
+    } catch (e) {
+      setStatus("");
+      setError(e instanceof Error ? e.message : "Falha ao guardar o rascunho");
+    }
+  }
+
+  async function publish() {
+    const merged = compose();
+    if (!merged || !store) return;
+    if (testing && !window.confirm("Publicar este tema? A sua loja passa a usar o novo visual agora.")) return;
+    setStatus("Publicando...");
+    setError("");
     try {
       const res = await apiFetch<{ store: StoreSummary }>(`/api/v1/stores/${storeId}/theme`, {
         method: "PATCH", json: { themeId, themeSettings: merged, logoUrl: merged.brand.logoUrl },
@@ -171,6 +220,8 @@ export function ThemeEditor({ storeId }: { storeId: string }) {
       setSettings(res.store.themeSettings ?? merged);
       setSaved(JSON.stringify(page));
       setStatus("Publicado! A sua loja já está atualizada.");
+      setDraftNote(null);
+      await apiFetch(`/api/v1/stores/${storeId}/theme/draft`, { method: "DELETE" }).catch(() => undefined);
     } catch (e) {
       setStatus("");
       setError(e instanceof Error ? e.message : "Falha ao publicar");
@@ -194,10 +245,14 @@ export function ThemeEditor({ storeId }: { storeId: string }) {
           <button type="button" className={`te-chip${device === "mobile" ? " is-on" : ""}`} onClick={() => setDevice("mobile")}>Celular</button>
         </div>
         <div className="te-row">
-          {error ? <span className="te-error">{error}</span> : <span className="te-muted">{dirty ? "Mudanças não publicadas" : status}</span>}
+          {error ? <span className="te-error">{error}</span> : <span className="te-muted">{status || (testing ? "Em teste: a loja publicada não muda" : dirty ? "Mudanças não publicadas" : "")}</span>}
+          {draftNote && !dirty && <button type="button" className="te-ghost" onClick={() => { const kept = draftNote.themeSettings; setSettings(kept); setPage(toPage(ensurePuckRootProps(kept.puck as DropmaiPuckData, themeId, kept))); setDraftNote(null); }}>Retomar rascunho</button>}
           <a className="te-ghost" href={`/loja/${store.slug}`} target="_blank" rel="noreferrer">Ver loja</a>
           {dirty && <button type="button" className="te-ghost" onClick={() => setPage(JSON.parse(saved) as Page)}>Desfazer tudo</button>}
-          <button type="button" className="te-primary" disabled={!dirty} onClick={() => void publish()}>Publicar</button>
+          <button type="button" className="te-ghost" disabled={!dirty && !testing} onClick={() => void saveDraft()}>Guardar rascunho</button>
+          {locked
+            ? <Link href={`/painel/temas?tema=${themeId}`} className="te-primary">Comprar para publicar</Link>
+            : <button type="button" className="te-primary" disabled={!dirty && !testing} onClick={() => void publish()}>Publicar</button>}
         </div>
       </header>
 
@@ -241,7 +296,8 @@ export function ThemeEditor({ storeId }: { storeId: string }) {
               <button type="button" className="te-primary" onClick={() => setAdding(!adding)}>{adding ? "Fechar" : "+ Adicionar seção"}</button>
               {adding && (
                 <div className="te-add">
-                  {Object.entries(SECTIONS).map(([type, info]) => (
+                  {/* Signature sections only show up inside their own theme. */}
+                  {Object.entries(SECTIONS).filter(([type]) => !PRO_SECTIONS[type] || PRO_SECTIONS[type].theme === themeId).map(([type, info]) => (
                     <button key={type} type="button" onClick={() => add(type)}><strong>{info.name}</strong><small>{info.help}</small></button>
                   ))}
                 </div>

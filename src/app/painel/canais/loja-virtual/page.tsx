@@ -43,7 +43,7 @@ export default async function LojaVirtualPage() {
       id: t.id,
       name: t.name,
       tagline: t.tagline,
-      free: true as const,
+      free: t.free,
       previewAccent: t.previewAccent,
       previewAccent2: t.previewAccent2,
       niche: THEME_NICHES[t.id] ?? "Geral",
@@ -81,6 +81,9 @@ export default async function LojaVirtualPage() {
               Pré-visualizar loja
             </a>
           ) : null}
+          <Link href="/painel/temas" className="btn btn-primary">
+            Loja de temas
+          </Link>
           <Link href="/painel/lojas/nova" className="btn btn-secondary">
             Nova loja
           </Link>
