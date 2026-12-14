@@ -277,7 +277,9 @@ function vary(c: Ctx, blocks: Block[], variant: number): Block[] {
     if (i > at) out.splice(at, 0, ...out.splice(i, 1));
   } else if (variant === 2) {
     const lead = out.findIndex((b) => b.type === "HeroSection" || b.type === "VideoSection");
-    out.splice(lead >= 0 ? lead + 1 : at, 0, promo("Seleção da semana"), tiles(c, "Comece por aqui", "Novidades | Ofertas | Presentes"));
+    // Looks that already bring category tiles get only the promo strip.
+    const extra = out.some((b) => b.type === "CollectionTiles") ? [] : [tiles(c, "Comece por aqui", "Novidades | Ofertas | Presentes")];
+    out.splice(lead >= 0 ? lead + 1 : at, 0, promo("Seleção da semana"), ...extra);
   } else {
     out.splice(at, 0, collage(c, "Em foco", "Novo | Favorito | Presente"));
   }
