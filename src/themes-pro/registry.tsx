@@ -5,6 +5,10 @@
 import type { ComponentType } from "react";
 import type { Field, SectionInfo } from "@/components/theme-editor/schema";
 import { art } from "./catalog";
+import { ArCatalog } from "./armazem";
+import { FeHero, FeStalls } from "./feira";
+import { MoHero, MoPlan, MoShelf } from "./morada";
+import { SoAnatomy, SoFaq, SoHero, SoUse } from "./solo";
 import { AsDrop, AsHero, AsLook, AsTapes } from "./asfalto";
 import { OrHero, OrRitual, OrShelf } from "./orvalho";
 import { QlAtelier, QlHero, QlIndex, QlRing } from "./quilate";
@@ -68,4 +72,39 @@ export const PRO_SECTIONS: Record<string, ProSection> = {
     { title: "Na prateleira", limit: 8 }),
   OrFooter: section("orvalho", ProFooter, "Rodapé", "Fim da página", [text("brandName", "Nome grande"), long("text", "Texto"), { kind: "list", key: "links", label: "Links", item: "Link", max: 5 }],
     { brandName: "", text: "Leia o rótulo e faça um teste em uma pequena área da pele antes de usar.", links: "Produtos" }),
+
+  MoHero: section("morada", MoHero, "Sala com luz do dia", "Foto do ambiente; o visitante muda a hora", [...header, text("title", "Título"), long("subtitle", "Descrição"), text("ctaLabel", "Texto do botão"), image("imageUrl", "Foto do ambiente")],
+    { brandName: "", links: "Sala | Quarto | Cozinha", title: "Casa com tempo", subtitle: "Peças para usar todo dia, escolhidas para envelhecer bem.", ctaLabel: "Ver as peças", imageUrl: art("morada", "hero") }),
+  MoPlan: section("morada", MoPlan, "Planta baixa", "Um cômodo para cada categoria da loja", [text("title", "Título"), long("hint", "Texto")],
+    { title: "Por onde você quer começar?", hint: "Toque em um cômodo para ver o que vai nele." }),
+  MoShelf: section("morada", MoShelf, "Todas as peças", "Grade de produtos em tamanhos diferentes", [text("title", "Título"), amount("Quantidade", 1, 48)],
+    { title: "Tudo da casa", limit: 12 }),
+  MoFooter: section("morada", ProFooter, "Rodapé", "Fim da página", [text("brandName", "Nome grande"), long("text", "Texto"), { kind: "list", key: "links", label: "Links", item: "Link", max: 5 }],
+    { brandName: "", text: "Quer saber medidas ou material? Fale com a loja antes de comprar.", links: "Peças" }),
+
+  SoHero: section("solo", SoHero, "O produto em cena", "Primeira tela e botão de compra que acompanha", [...header, text("productName", "Nome do produto em destaque", "Vazio usa o primeiro da loja"), text("title", "Título", "Vazio usa o nome do produto"), long("subtitle", "Descrição"), text("ctaLabel", "Texto do botão"), image("imageUrl", "Foto (opcional)")],
+    { brandName: "", links: "Detalhes | Como usar | Dúvidas", productName: "", title: "", subtitle: "Feito para durar e para ser usado todos os dias.", ctaLabel: "Comprar", imageUrl: "" }),
+  SoAnatomy: section("solo", SoAnatomy, "Desenho técnico", "Foto com cotas e ficha", [text("title", "Título"), text("productName", "Nome do produto", "Vazio usa o primeiro da loja"), image("imageUrl", "Foto (opcional)"),
+    { kind: "pairs", key: "specs", label: "Medidas e materiais (use só dados reais)", first: "Valor", second: "O que é", outer: "|", inner: ":", max: 6 }],
+    { title: "Por dentro e por fora", productName: "", imageUrl: "", specs: "19 cm:Altura, exemplo | 7 cm:Diâmetro, exemplo | 620 g:Peso, exemplo | Aço:Mós, exemplo" }),
+  SoUse: section("solo", SoUse, "Como usar", "Três passos com foto, empilhados na rolagem", [text("title", "Título"), image("image1Url", "Foto do passo 1"), image("image2Url", "Foto do passo 2"), image("image3Url", "Foto do passo 3"),
+    { kind: "pairs", key: "steps", label: "Passos", first: "Nome", second: "Como fazer", outer: "||", inner: "|", max: 3 }],
+    { title: "Do grão à xícara", image1Url: art("solo", "use1"), image2Url: art("solo", "use2"), image3Url: art("solo", "p2"), steps: "Moa|Gire a manivela até o grão acabar.||Ajuste|Mais fino para coar rápido, mais grosso para a prensa.||Prepare|Água quente em fio, sem pressa." }),
+  SoFaq: section("solo", SoFaq, "Dúvidas e complementos", "Perguntas que abrem e outros produtos", [text("title", "Título"),
+    { kind: "pairs", key: "questions", label: "Perguntas", first: "Pergunta", second: "Resposta", outer: "||", inner: "|", max: 6 }, text("also", "Título dos outros produtos")],
+    { title: "Antes de comprar", also: "Vai bem junto", questions: "Como faço para limpar?|Explique aqui o cuidado que o produto pede.||Qual é o prazo de entrega?|Informe o prazo que a sua loja pratica.||Posso trocar?|Descreva a sua política de troca." }),
+  SoFooter: section("solo", ProFooter, "Rodapé", "Fim da página", [text("brandName", "Nome grande"), long("text", "Texto"), { kind: "list", key: "links", label: "Links", item: "Link", max: 5 }],
+    { brandName: "", text: "Acompanhe o seu pedido pela conta nesta loja.", links: "Produto" }),
+
+  ArCatalog: section("armazem", ArCatalog, "Catálogo com busca", "Cabeçalho, seções, filtros e lista", [...header, text("title", "Título"), text("placeholder", "Texto dentro da busca")],
+    { brandName: "", links: "Ofertas | Seções", title: "O que você procura?", placeholder: "Nome ou código do produto" }),
+  ArFooter: section("armazem", ProFooter, "Rodapé", "Fim da página", [text("brandName", "Nome grande"), long("text", "Texto"), { kind: "list", key: "links", label: "Links", item: "Link", max: 5 }],
+    { brandName: "", text: "Não achou o item? Pergunte à loja.", links: "Produtos" }),
+
+  FeHero: section("feira", FeHero, "Toldo e plaquinhas", "Abertura com três produtos pendurados", [...header, text("title", "Título"), long("subtitle", "Descrição"), text("ctaLabel", "Texto do botão")],
+    { brandName: "", links: "Casa | Cozinha | Acessórios", title: "Tem de tudo", subtitle: "Coisa útil e coisa bonita, na mesma banca.", ctaLabel: "Passear pelas barracas" }),
+  FeStalls: section("feira", FeStalls, "Barracas", "Uma fileira para cada categoria", [text("title", "Título"), amount("Produtos por barraca", 2, 24)],
+    { title: "As barracas", limit: 10 }),
+  FeFooter: section("feira", ProFooter, "Rodapé", "Fim da página", [text("brandName", "Nome grande"), long("text", "Texto"), { kind: "list", key: "links", label: "Links", item: "Link", max: 5 }],
+    { brandName: "", text: "Peça pela loja e acompanhe pela sua conta.", links: "Produtos" }),
 };
