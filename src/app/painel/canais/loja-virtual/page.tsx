@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ThemeApplyButton } from "@/components/ThemeApplyButton";
 import { ThemeLibraryActivateButton } from "@/components/ThemeLibraryActivateButton";
 import { ThemeThumb } from "@/components/ThemeThumb";
 import { ThemeGallery } from "@/components/ThemeGallery";
