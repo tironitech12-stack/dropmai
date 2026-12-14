@@ -13,7 +13,9 @@ type Props = {
 const str = (v: unknown) => (typeof v === "string" ? v : "");
 /** "|" and ":" are separators in the stored text, so they cannot be typed inside a value. */
 const clean = (v: string, extra = "") => v.replace(new RegExp(`[|${extra}]`, "g"), "");
-const split = (v: unknown, sep: string) => (str(v) === "" ? [] : str(v).split(sep).map((s) => s.replace(/^ | $/g, "")));
+const split = (v: unknown, sep: string | RegExp) => (str(v) === "" ? [] : str(v).split(sep));
+/** Lists are stored as "a | b"; only that padding is removed, never what the person typed. */
+const BAR = / ?\| ?/;
 
 function Photo({ url, onPick, onClear }: { url: string; onPick: () => void; onClear: () => void }) {
   return (
@@ -72,14 +74,14 @@ export function FieldControl({ field, props, set, pick }: Props) {
     );
   }
   if (field.kind === "list") {
-    const items = split(value, "|");
+    const items = split(value, BAR);
     const save = (next: string[]) => set({ [field.key]: next.join(" | ") });
     return (
       <div className="te-field">
         <span>{field.label}</span>
         {items.map((item, i) => (
           <div key={i} className="te-row">
-            <input className="te-input" value={item} aria-label={`${field.item} ${i + 1}`} onChange={(e) => save(items.map((x, j) => (j === i ? clean(e.target.value) : x)))} />
+            <input className="te-input" value={item} aria-label={`${field.item} ${i + 1}`} onChange={(e) => save(items.map((x, j) => (j === i ? clean(e.target.value) || (items.length === 1 ? " " : "") : x)))} />
             <button type="button" className="te-icon" aria-label={`Tirar ${field.item} ${i + 1}`} onClick={() => save(items.filter((_, j) => j !== i))}>✕</button>
           </div>
         ))}
@@ -88,8 +90,8 @@ export function FieldControl({ field, props, set, pick }: Props) {
     );
   }
   if (field.kind === "cards") {
-    const names = split(value, "|");
-    const photos = split(props[field.imageKey], "|");
+    const names = split(value, BAR);
+    const photos = split(props[field.imageKey], BAR);
     const cards = names.slice(0, field.max).map((name, i) => ({ name, photo: photos[i] ?? "" }));
     const save = (next: typeof cards) => set({
       [field.key]: next.map((c) => c.name).join(" | "),
@@ -108,7 +110,7 @@ export function FieldControl({ field, props, set, pick }: Props) {
             <Photo url={card.photo} onPick={() => pick((url) => save(cards.map((c, j) => (j === i ? { ...c, photo: url } : c))))}
               onClear={() => save(cards.map((c, j) => (j === i ? { ...c, photo: "" } : c)))} />
             <input className="te-input" value={card.name} aria-label={`${field.item} ${i + 1}`}
-              onChange={(e) => save(cards.map((c, j) => (j === i ? { ...c, name: clean(e.target.value) || " " } : c)))} />
+              onChange={(e) => save(cards.map((c, j) => (j === i ? { ...c, name: clean(e.target.value) || (cards.length === 1 ? " " : "") } : c)))} />
             <div className="te-row">
               <button type="button" className="te-icon" disabled={i === 0} onClick={() => move(i, -1)} aria-label="Mover para cima">↑</button>
               <button type="button" className="te-icon" disabled={i === cards.length - 1} onClick={() => move(i, 1)} aria-label="Mover para baixo">↓</button>

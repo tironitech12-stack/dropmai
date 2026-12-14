@@ -41,8 +41,8 @@ export function BenefitStrip({
   if (!list.length) return null;
   return (
     <ul className="dm-benefit-strip" aria-label="Benefícios">
-      {list.map((item) => (
-        <li key={item}>{item}</li>
+      {list.map((item, i) => (
+        <li key={i}>{item}</li>
       ))}
     </ul>
   );
@@ -217,8 +217,8 @@ export function MegaHeader({
     <header className="dm-header dm-mega-header">
       <div className="dm-header-inner">
         <nav className="dm-nav dm-mega-nav" aria-label="Departamentos">
-          {nav.map((label) => (
-            <a key={label} href="#produtos">
+          {nav.map((label, i) => (
+            <a key={i} href="#produtos">
               {label}
             </a>
           ))}
@@ -269,9 +269,9 @@ export function PromoTiles({
       {[
         { title: leftTitle, body: leftBody, image: leftImage },
         { title: rightTitle, body: rightBody, image: rightImage },
-      ].map((tile) => (
+      ].map((tile, i) => (
         <a
-          key={tile.title}
+          key={i}
           href="#produtos"
           className="dm-promo-tile"
           style={
@@ -299,8 +299,8 @@ export function TrustRow({ items }: { items: string }) {
   if (!list.length) return null;
   return (
     <ul className="dm-trust-row" aria-label="Confiança">
-      {list.map((item) => (
-        <li key={item}>
+      {list.map((item, i) => (
+        <li key={i}>
           <strong>{item.split(":")[0]?.trim() || item}</strong>
           {item.includes(":") ? (
             <span>{item.split(":").slice(1).join(":").trim()}</span>
@@ -330,8 +330,8 @@ export function FaqSection({
     <section className="dm-faq">
       <h2>{title || "Perguntas frequentes"}</h2>
       <div className="dm-faq-list">
-        {list.map((item) => (
-          <details key={item.q} className="dm-faq-item">
+        {list.map((item, i) => (
+          <details key={i} className="dm-faq-item">
             <summary>{item.q}</summary>
             {item.a ? <p>{item.a}</p> : null}
           </details>
@@ -360,8 +360,8 @@ export function Testimonials({
     <section className="dm-testimonials">
       <h2>{title || "Quem comprou"}</h2>
       <div className="dm-testimonials-grid">
-        {list.map((item) => (
-          <blockquote key={item.quote} className="dm-testimonial">
+        {list.map((item, i) => (
+          <blockquote key={i} className="dm-testimonial">
             <p>“{item.quote}”</p>
             <cite>{item.author}</cite>
           </blockquote>
@@ -457,10 +457,8 @@ export function CollectionTiles({
   imageUrls?: string;
 }) {
   const items = String(tiles || "")
-    .split("|")
-    .map((s) => s.trim())
-    .filter(Boolean)
-    .slice(0, 6);
+    ? String(tiles).split("|").map((s) => s.trim()).slice(0, 6)
+    : [];
   const imgs = String(imageUrls || "")
     .split("|")
     .map((s) => s.trim());
@@ -471,7 +469,7 @@ export function CollectionTiles({
       <div className="dm-tiles-grid">
         {items.map((label, i) => (
           <a
-            key={label}
+            key={i}
             className="dm-tile is-photo"
             href="#produtos"
             style={
@@ -482,7 +480,7 @@ export function CollectionTiles({
                   }
             }
           >
-            <span>{label}</span>
+            {label ? <span>{label}</span> : null}
           </a>
         ))}
       </div>
