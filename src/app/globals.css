@@ -834,6 +834,8 @@ textarea.field-input:-webkit-autofill:focus {
 .panel-side-top {
   padding: 0.2rem 0.4rem 0.15rem;
   display: grid;
+  /* without this the search field's natural width pushes past the sidebar */
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.75rem;
   flex: none;
 }
@@ -858,6 +860,7 @@ textarea.field-input:-webkit-autofill:focus {
 .panel-search input {
   flex: 1;
   min-width: 0;
+  width: 0;
   border: 0;
   outline: 0;
   background: transparent;
@@ -894,6 +897,8 @@ textarea.field-input:-webkit-autofill:focus {
   gap: 0.85rem;
   padding-right: 0.15rem;
   -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
 }
 
 .panel-nav {
