@@ -112,7 +112,8 @@ export async function apiFetch<T = unknown>(
     const message = Array.isArray(data.message)
       ? data.message.join("; ")
       : data.message;
-    throw new Error(data.error || message || `HTTP ${res.status}`);
+    // `message` is the explanation; `error` is often just the HTTP name ("Conflict").
+    throw new Error(message || data.error || `HTTP ${res.status}`);
   }
   return data;
 }

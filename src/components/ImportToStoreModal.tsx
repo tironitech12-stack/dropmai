@@ -9,6 +9,7 @@ import {
   type CSSProperties,
 } from "react";
 import { createPortal } from "react-dom";
+import Link from "next/link";
 import { apiFetch, type StoreSummary } from "@/lib/api";
 import { XnamaiProductThumb } from "@/components/XnamaiProductThumb";
 
@@ -206,6 +207,9 @@ export function ImportToStoreModal({
 
   if (!open || !mounted) return null;
 
+  // A store only goes public (and can receive products) once it has an active plan.
+  const unpublished = stores.some((s) => s.id === storeId && s.status !== "ACTIVE");
+
   async function submit() {
     setError(null);
     setSuccess(null);
@@ -325,6 +329,13 @@ export function ImportToStoreModal({
         )}
       </label>
 
+      {unpublished ? (
+        <p className="panel-alert" role="alert">
+          É necessário publicar a loja para cadastrar e publicar os produtos.{" "}
+          <Link href="/painel/planos">Publicar a loja</Link>
+        </p>
+      ) : null}
+
       <div className="xn-price-mode" role="group" aria-label="Tipo de preço">
         <button
           type="button"
@@ -399,7 +410,7 @@ export function ImportToStoreModal({
           <button
             type="button"
             className="btn btn-primary"
-            disabled={submitting || stores.length === 0}
+            disabled={submitting || stores.length === 0 || unpublished}
             onClick={() => void submit()}
           >
             {submitting ? "Importando…" : "Importar"}
